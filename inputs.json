@@ -1,0 +1,86 @@
+{
+  "Yamaha MIDI Converter/runtime/syxg50-engine.bin": {
+    "bytes": 91079384,
+    "sha256": "dd07a05680666ca6543074530ece7099ed068d4d36e8ded69149a72ecde9548c"
+  },
+  "build/xg-analysis/init.raw": {
+    "bytes": 1424368,
+    "sha256": "2c704176847960ab9df02354382caecce15be74d55b098056a665f355e200ab9"
+  },
+  "build/pvl-frame-analysis/boot-callbacks.bin": {
+    "bytes": 1764572,
+    "sha256": "970418b43c114b2f210309e0bc80b627f4c917e862c76cda38adce2041babcd7"
+  },
+  "build/pvl-portable/init.dat": {
+    "bytes": 1497536,
+    "sha256": "da664719d622e8d40dc19e7b155c66a2fb7b3c84fcd6c933d27150ff65dc924c"
+  },
+  "build/pvl-portable/factory.pvl": {
+    "bytes": 396800,
+    "sha256": "a60f1e9505738c2a3b41bf1bac99a496556ef583b7dcee24d29ce516c9641fa7"
+  },
+  "build/sg-replacement/compile/original-image.bin": {
+    "bytes": 2097244,
+    "sha256": "2f34444823a23898e21f4383fa247418b404726c29eda26129fc905af0b5fb4a"
+  },
+  "decompiled/SYXG2026/panel-regions.json": {
+    "bytes": 399417,
+    "sha256": "b794b2fe204fdccb35fea3cec741dd5f25757428bf2e57240ce4a709cba51804"
+  },
+  "decompiled/SYXG2026/panel-waves.bin": {
+    "bytes": 9594728,
+    "sha256": "8886a157c576cde4155828274fb9b77bfbd16194fe0236f5c6e8b4d7f8773d26"
+  },
+  "build/sg-port/assets/manifest.json": {
+    "bytes": 2348,
+    "sha256": "54cbe971d692417288cce5a2b7054cbe77d2f1436c3023843dd32ce4336079e8"
+  },
+  "build/sg-port/assets/programs.json": {
+    "bytes": 24381,
+    "sha256": "8abdf9656698a0587111bf21eb183c6022a11edfa36db10f73973c9ab364e5a6"
+  },
+  "build/sg-port/assets/sg-parameters.tbl": {
+    "bytes": 204688,
+    "sha256": "c322a6e7fd9542a85dc246186e5c27fc41e7484ffdd397abfad2e80138bd7da2"
+  },
+  "build/sg-port/assets/oscillator_tables.bin": {
+    "bytes": 123620,
+    "sha256": "4c6287e9d9c3bf7af916f59b143f9d03d467965754fc8cb28d4a6a01aa53921b"
+  },
+  "build/sg-port/assets/mapping_presets.bin": {
+    "bytes": 14272,
+    "sha256": "f281f52078fdfb2dfbd545d56b83d50d0fbd6d11db9be32578baefe9d71c9768"
+  },
+  "build/sg-port/assets/fallback_mapping.bin": {
+    "bytes": 1784,
+    "sha256": "dc2f701c68c324a9c440414412be62882c5ffb94c606b87719208fadae07c9ee"
+  },
+  "build/sg-port/assets/voice_banks.bin": {
+    "bytes": 32192,
+    "sha256": "dc0b720b02ba1ddd5be8d5a261caa54d2e0f3df0cee15939fdfbe3941718e487"
+  },
+  "build/sg-port/assets/voice_control_tables.bin": {
+    "bytes": 4616,
+    "sha256": "6738f83dead4fa27dbad1107b4df718854f48ef087ecb2cf24c75a37df5f78cd"
+  },
+  "build/sg-port/assets/system_defaults.bin": {
+    "bytes": 16,
+    "sha256": "a99ec54cbe5f16463e7296589c77f5416fc6cc23835f181f5d2920c36454d367"
+  },
+  "build/sg-port/assets/part_defaults.bin": {
+    "bytes": 3840,
+    "sha256": "f82a2cf20302ce8d645e1dfe70f5d7debcc9bfaafdb4052ddedbabc1d3c8f34e"
+  },
+  "build/sg-port/assets/pan_gains.bin": {
+    "bytes": 1024,
+    "sha256": "3940544ab5840ec35fce1d8d9141c9c00ef87f4076c64af8c71b204fdde40d21"
+  },
+  "build/sg-port/assets/program_map.bin": {
+    "bytes": 192,
+    "sha256": "a27d8cdb27a1b4d41e2064813e88aa9aab1c3c87f1df97fc126b4d107eb3abd5"
+  },
+  "build/sg-port/assets/program_presets.bin": {
+    "bytes": 23040,
+    "sha256": "3d56face64e6880a61d58df0aad92d31747660c6aaa279abd30aba3bafe4cb30"
+  }
+}

@@ -1,0 +1,15 @@
+name: Source tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test test.mjs
+      - run: python3 -m compileall -q prepare.py decompiled
+      - run: find decompiled -type f \( -name '*.mjs' -o -name '*.cjs' -o -name '*.js' \) -print0 | xargs -0 -n1 node --check

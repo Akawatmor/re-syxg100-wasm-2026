@@ -1,0 +1,951 @@
+msb,lsb,pc,name,record,source,mu
+0,0,0,GrandPiano,402,MidRadio,True
+0,0,1,BrightPiano,403,MidRadio,True
+0,0,2,ElecGrandPno,180,MidRadio,True
+0,0,3,Honkytonk,404,MidRadio,True
+0,0,4,El.Piano1,364,MidRadio,True
+0,0,5,El.Piano2,363,MidRadio,True
+0,0,6,Harpsichord,368,MidRadio,True
+0,0,7,Clavi.,387,MidRadio,True
+0,0,8,Celesta,161,MidRadio,True
+0,0,9,Glockenspiel,34,MidRadio,True
+0,0,10,MusicBox,198,MidRadio,True
+0,0,11,Vibraphone,199,MidRadio,True
+0,0,12,Marimba,35,MidRadio,True
+0,0,13,Xylophone,321,MidRadio,True
+0,0,14,TubularBells,354,MidRadio,True
+0,0,15,Dulcimer,36,MidRadio,True
+0,0,16,DrawbarOrgan,286,MidRadio,True
+0,0,17,Perc.Organ,117,MidRadio,True
+0,0,18,RockOrgan,150,MidRadio,True
+0,0,19,ChurchOrgan,183,MidRadio,True
+0,0,20,ReedOrgan,126,MidRadio,True
+0,0,21,Accordion,37,MidRadio,True
+0,0,22,Harmonica,38,MidRadio,True
+0,0,23,TangoAccord,39,MidRadio,True
+0,0,24,NylonGuitar,156,MidRadio,True
+0,0,25,SteelGuitar,151,MidRadio,True
+0,0,26,JazzGuitar,374,MidRadio,True
+0,0,27,CleanGuitar,376,MidRadio,True
+0,0,28,MutedGuitar,152,MidRadio,True
+0,0,29,Overdriven,377,MidRadio,True
+0,0,30,Distortion,379,MidRadio,True
+0,0,31,GtrHarmonics,102,MidRadio,True
+0,0,32,AcousticBass,167,MidRadio,True
+0,0,33,FingerBass,148,MidRadio,True
+0,0,34,PickBass,137,MidRadio,True
+0,0,35,FretlessBass,149,MidRadio,True
+0,0,36,SlapBass1,65,MidRadio,True
+0,0,37,SlapBass2,181,MidRadio,True
+0,0,38,SynthBass1,40,MidRadio,True
+0,0,39,SynthBass2,41,MidRadio,True
+0,0,40,Violin,169,MidRadio,True
+0,0,41,Viola,200,MidRadio,True
+0,0,42,Cello,127,MidRadio,True
+0,0,43,Contrabass,201,MidRadio,True
+0,0,44,Trem.Strings,42,MidRadio,True
+0,0,45,PizzicatoStr,296,MidRadio,True
+0,0,46,Orch.Harp,66,MidRadio,True
+0,0,47,Timpani,32,MidRadio,True
+0,0,48,Strings1,146,MidRadio,True
+0,0,49,Strings2,159,MidRadio,True
+0,0,50,SynStrings1,141,MidRadio,True
+0,0,51,SynStrings2,135,MidRadio,True
+0,0,52,ChoirAahs,444,MidRadio,True
+0,0,53,VoiceOohs,186,MidRadio,True
+0,0,54,SynthVoice,335,MidRadio,True
+0,0,55,OrchestraHit,103,MidRadio,True
+0,0,56,Trumpet,395,MidRadio,True
+0,0,57,Trombone,389,MidRadio,True
+0,0,58,Tuba,392,MidRadio,True
+0,0,59,MutedTrumpet,213,MidRadio,True
+0,0,60,FrenchHorn,214,MidRadio,True
+0,0,61,BrassSection,398,MidRadio,True
+0,0,62,SynthBrass1,74,MidRadio,True
+0,0,63,SynthBrass2,134,MidRadio,True
+0,0,64,SopranoSax,44,MidRadio,True
+0,0,65,AltoSax,45,MidRadio,True
+0,0,66,TenorSax,85,MidRadio,True
+0,0,67,BaritoneSax,46,MidRadio,True
+0,0,68,Oboe,331,MidRadio,True
+0,0,69,EnglishHorn,359,MidRadio,True
+0,0,70,Bassoon,212,MidRadio,True
+0,0,71,Clarinet,211,MidRadio,True
+0,0,72,Piccolo,48,MidRadio,True
+0,0,73,Flute,163,MidRadio,True
+0,0,74,Recorder,49,MidRadio,True
+0,0,75,PanFlute,325,MidRadio,True
+0,0,76,BlownBottle,327,MidRadio,True
+0,0,77,Shakuhachi,326,MidRadio,True
+0,0,78,Whistle,50,MidRadio,True
+0,0,79,Ocarina,51,MidRadio,True
+0,0,80,SquareLead,52,MidRadio,True
+0,0,81,SawtoothLead,53,MidRadio,True
+0,0,82,CalliopeLead,336,MidRadio,True
+0,0,83,ChiffLead,54,MidRadio,True
+0,0,84,CharangLead,55,MidRadio,True
+0,0,85,VoiceLead,67,MidRadio,True
+0,0,86,FifthsLead,56,MidRadio,True
+0,0,87,Bass&Lead,68,MidRadio,True
+0,0,88,NewAgePad,147,MidRadio,True
+0,0,89,WarmPad,60,MidRadio,True
+0,0,90,PolySynthPad,61,MidRadio,True
+0,0,91,ChoirPad,361,MidRadio,True
+0,0,92,BowedPad,62,MidRadio,True
+0,0,93,MetallicPad,63,MidRadio,True
+0,0,94,HaloPad,337,MidRadio,True
+0,0,95,SweepPad,64,MidRadio,True
+0,0,96,Rain,317,MidRadio,True
+0,0,97,SoundTrack,184,MidRadio,True
+0,0,98,Crystal,69,MidRadio,True
+0,0,99,Atmosphere,128,MidRadio,True
+0,0,100,Brightness,338,MidRadio,True
+0,0,101,Goblins,210,MidRadio,True
+0,0,102,Echoes,339,MidRadio,True
+0,0,103,Sci-Fi,202,MidRadio,True
+0,0,104,Sitar,209,MidRadio,True
+0,0,105,Banjo,75,MidRadio,True
+0,0,106,Shamisen,208,MidRadio,True
+0,0,107,Koto,207,MidRadio,True
+0,0,108,Kalimba,206,MidRadio,True
+0,0,109,Bagpipe,332,MidRadio,True
+0,0,110,Fiddle,203,MidRadio,True
+0,0,111,Shanai,333,MidRadio,True
+0,0,112,TinkleBell,205,MidRadio,True
+0,0,113,Agogo,204,MidRadio,True
+0,0,114,SteelDrums,82,MidRadio,True
+0,0,115,Woodblock,31,MidRadio,True
+0,0,116,TaikoDrum,71,MidRadio,True
+0,0,117,MelodicTom,130,MidRadio,True
+0,0,118,SynthDrum,185,MidRadio,True
+0,0,119,Rev.Cymbal,72,MidRadio,True
+0,0,120,GtrFretNoise,171,MidRadio,True
+0,0,121,BreathNoise,170,MidRadio,True
+0,0,122,Seashore,160,MidRadio,True
+0,0,123,BirdTweet,131,MidRadio,True
+0,0,124,TelephonRing,182,MidRadio,True
+0,0,125,Helicopter,132,MidRadio,True
+0,0,126,Applause,73,MidRadio,True
+0,0,127,Gunshot,84,MidRadio,True
+0,1,0,GrndPianoKSP,405,MidRadio,True
+0,1,1,BritePnoKSP,406,MidRadio,True
+0,1,2,ElecGrPnoKSP,133,MidRadio,True
+0,1,3,HonkytonkKSP,407,MidRadio,True
+0,1,4,El.Piano1KSP,366,MidRadio,True
+0,1,5,El.Piano2KSP,365,MidRadio,True
+0,1,6,Harpsi.KSP,369,MidRadio,True
+0,1,7,Clavi.KSP,388,MidRadio,True
+0,1,11,VibesKSP,222,MidRadio,True
+0,1,12,MarimbaKSP,221,MidRadio,True
+0,3,48,StereoStrngs,271,MidRadio,True
+0,3,49,S.SlowStrngs,129,MidRadio,True
+0,3,52,StereoChoir,362,MidRadio,True
+0,6,39,MellowSyBass,215,MidRadio,True
+0,6,60,Fr.HornSolo,216,MidRadio,True
+0,6,80,SquareLead2,217,MidRadio,True
+0,6,81,SawtoothLd2,164,MidRadio,True
+0,8,40,SlwAtkViolin,219,MidRadio,True
+0,8,44,SlwAtTremStr,323,MidRadio,True
+0,8,48,SlwAtkStrngs,330,MidRadio,True
+0,8,49,LegatoStrngs,15,MidRadio,True
+0,8,80,LMSquare,220,MidRadio,True
+0,8,81,ThickSaw,218,MidRadio,True
+0,8,102,EchoPad2,340,MU50,True
+0,12,39,SequenceBass,266,MidRadio,True
+0,12,98,SynthDr.Comp,16,MidRadio,True
+0,14,98,Popcorn,17,MidRadio,True
+0,16,24,NylonGt2,298,MU50,True
+0,16,87,Big&Low,18,MidRadio,True
+0,18,33,FingerDark,245,MidRadio,True
+0,18,39,ClickSynBass,382,MidRadio,True
+0,18,57,Trombone2,390,MidRadio,True
+0,18,63,SoftBrass,270,MidRadio,True
+0,18,80,Hollow,274,MidRadio,True
+0,18,81,DynamicSaw,57,MidRadio,True
+0,18,89,SinePad,306,MU50,True
+0,18,98,TinyBells,19,MidRadio,True
+0,18,99,WarmAtmos.,70,MidRadio,True
+0,19,39,SynBass2Dark,162,MidRadio,True
+0,19,80,Shroud,275,MidRadio,True
+0,19,81,DigitalSaw,58,MidRadio,True
+0,19,99,HollwRelease,341,MidRadio,True
+0,20,38,FastResB,299,MU50,True
+0,20,62,ResoSynBrass,269,MidRadio,True
+0,20,81,BigLead,277,MidRadio,True
+0,24,17,70sPercOrg1,256,MidRadio,True
+0,25,6,Harpsi.2,370,MU50,True
+0,25,81,WaspySyn,304,MU50,True
+0,27,97,Prologue,252,MidRadio,True
+0,28,34,MutePickBass,264,MidRadio,True
+0,28,105,MutedBanjo,20,MidRadio,True
+0,32,2,DetunedCP80,254,MidRadio,True
+0,32,4,ChorusEP1,367,MidRadio,True
+0,32,5,ChorusEP2,385,MidRadio,True
+0,32,16,DetDrawOrgan,243,MidRadio,True
+0,32,17,DetPercOrgan,235,MidRadio,True
+0,32,19,ChurchOrgan3,21,MidRadio,True
+0,32,22,Harmonica2,258,MidRadio,True
+0,32,26,JazzAmp,375,MidRadio,True
+0,32,27,ChorusGuitar,261,MidRadio,True
+0,32,35,Fretless2,289,MidRadio,True
+0,32,36,PunchThumb,265,MidRadio,True
+0,32,52,MellowChoir,445,MidRadio,True
+0,32,56,WarmTrumpet,396,MidRadio,True
+0,32,60,FrenchHorn2,78,MidRadio,True
+0,32,62,JumpBrss,302,MU50,True
+0,32,104,DetunedSitar,22,MidRadio,True
+0,33,16,60sDrawOrg1,287,MidRadio,True
+0,33,17,LightOrgan,165,MidRadio,True
+0,33,35,Fretless3,281,MidRadio,True
+0,34,16,60sDrawOrg2,246,MidRadio,True
+0,34,35,Fretless4,282,MidRadio,True
+0,35,6,Harpsichord3,371,MidRadio,True
+0,35,15,Dulcimer2,225,MidRadio,True
+0,35,16,70sDrawOrg1,242,MidRadio,True
+0,35,19,ChurchOrgan2,314,MidRadio,True
+0,35,25,12StrGuitar,384,MidRadio,True
+0,35,48,60'sStrings,125,MidRadio,True
+0,35,55,OrchestrHit2,324,MidRadio,True
+0,35,61,Tp&TbSection,400,MidRadio,True
+0,35,86,BigFive,23,MidRadio,True
+0,35,98,RoundGlocken,79,MidRadio,True
+0,35,104,Sitar2,24,MidRadio,True
+0,37,16,60sDrawOrg3,313,MidRadio,True
+0,37,17,Perc.Organ2,236,MidRadio,True
+0,37,60,HornOrchestr,399,MidRadio,True
+0,40,0,PianoStrings,408,MidRadio,True
+0,40,16,16+2'2_3Org,255,MidRadio,True
+0,40,19,NotreDame,446,MidRadio,True
+0,40,20,PuffOrgan,257,MidRadio,True
+0,40,25,Nylon&Steel,259,MidRadio,True
+0,40,28,FunkGuitar1,279,MidRadio,True
+0,40,30,FeedbackGtr,380,MidRadio,True
+0,40,32,JazzRhythm,25,MidRadio,True
+0,40,33,Bass&DistEG,288,MidRadio,True
+0,40,38,TechnoBass,283,MidRadio,True
+0,40,39,ModulrSyBass,383,MidRadio,True
+0,40,44,SuspenseStr,447,MidRadio,True
+0,40,46,YangChin,43,MidRadio,True
+0,40,48,Orchestra,401,MidRadio,True
+0,40,49,WarmStrings,26,MidRadio,True
+0,40,52,ChoirStrings,448,MidRadio,True
+0,40,54,SynthVoice2,342,MidRadio,True
+0,40,65,SaxSection,273,MidRadio,True
+0,40,66,BreathyTenor,47,MidRadio,True
+0,40,98,GlockenChime,27,MidRadio,True
+0,40,99,NylonElPiano,28,MidRadio,True
+0,41,0,Dream,409,MidRadio,True
+0,41,5,DX+AnalogEP,414,MidRadio,True
+0,41,25,Steel&Body,260,MidRadio,True
+0,41,28,MuteSteelGtr,262,MidRadio,True
+0,41,30,FeedbackGtr2,381,MidRadio,True
+0,41,39,DXBass,267,MidRadio,True
+0,41,48,Orchestra2,29,MidRadio,True
+0,41,49,Kingdom,449,MidRadio,True
+0,41,54,Choral,343,MidRadio,True
+0,41,63,ChoirBrass,315,MidRadio,True
+0,41,81,Dr. Lead,305,MU50,True
+0,41,98,ClearBells,355,MidRadio,True
+0,42,48,TremOrchstra,30,MidRadio,True
+0,42,98,ChorusBells,450,MidRadio,True
+0,43,24,VelGtrHarmo,372,MidRadio,True
+0,43,29,GuitarPinch,378,MidRadio,True
+0,43,33,FingerSlap,386,MidRadio,True
+0,43,37,Velo.Sw.Slap,322,MidRadio,True
+0,45,28,JazzMan,263,MidRadio,True
+0,45,32,VXUprghtBass,285,MidRadio,True
+0,45,33,FingerBass2,724,MidRadio,True
+0,45,48,Velo.Strings,272,MidRadio,True
+0,45,63,VelBras2,303,MU50,True
+0,64,10,Orgel,293,MidRadio,True
+0,64,12,SineMarimba,223,MidRadio,True
+0,64,16,OrganBass,294,MidRadio,True
+0,64,18,RotaryOrgan,237,MidRadio,True
+0,64,19,OrganFlute,238,MidRadio,True
+0,64,23,TangoAccord2,0,MidRadio,True
+0,64,54,AnalogVoice,268,MidRadio,True
+0,64,55,Impact,284,MidRadio,True
+0,64,80,Mellow,1,MidRadio,True
+0,64,84,DistortedLd,2,MidRadio,True
+0,64,87,Fat&Perky,248,MidRadio,True
+0,64,88,Fantasy,33,MidRadio,True
+0,64,91,Heaven2,451,MU50,True
+0,64,99,NylonHarp,3,MidRadio,True
+0,64,101,GoblinsSynth,4,MidRadio,True
+0,64,102,EchoBell,344,MU50,True
+0,64,117,MelodicTom2,226,MidRadio,True
+0,64,118,AnalogTom,292,MidRadio,True
+0,65,16,70sDrawOrg2,244,MidRadio,True
+0,65,18,SlowRotary,118,MidRadio,True
+0,65,19,Trem.OrganFl,328,MidRadio,True
+0,65,31,GtrFeedback,249,MidRadio,True
+0,65,33,Mod.Bass,725,MidRadio,True
+0,65,50,SS Str,301,MU50,True
+0,65,80,SoloSine,276,MidRadio,True
+0,65,82,PureLead,278,MidRadio,True
+0,65,87,SoftWhirl,247,MidRadio,True
+0,65,93,Pan Pad,307,MU50,True
+0,65,96,AfricanWind,253,MidRadio,True
+0,65,98,SoftCrystal,318,MidRadio,True
+0,65,99,HarpVox,345,MidRadio,True
+0,65,101,Creeper,346,MidRadio,True
+0,65,117,RealTom,83,MidRadio,True
+0,65,118,ElectroPerc.,234,MidRadio,True
+0,66,16,CheezyOrgan,280,MidRadio,True
+0,66,18,FastRotary,239,MidRadio,True
+0,66,31,GtrHarmonic2,250,MidRadio,True
+0,66,80,SineLead,59,MidRadio,True
+0,66,91,Itopia,347,MidRadio,True
+0,66,96,Carib,290,MidRadio,True
+0,66,98,LoudGlok,308,MU50,True
+0,66,99,Atmos.Pad,291,MidRadio,True
+0,66,117,RockTom,232,MidRadio,True
+0,67,16,DrawbarOrg3,233,MidRadio,True
+0,67,101,Ritual,452,MidRadio,True
+0,67,102,Creation,348,MU50,True
+0,68,98,VibeBell,309,MU50,True
+0,68,101,ToHeaven,251,MidRadio,True
+0,69,102,Reso Pan,349,MU50,True
+0,70,98,AirBells,413,MidRadio,True
+0,70,101,Night,329,MidRadio,True
+0,71,98,BellHarp,5,MidRadio,True
+0,71,101,Glisten,6,MidRadio,True
+0,72,98,Gamelimba,7,MidRadio,True
+0,96,14,ChurchBells,356,MidRadio,True
+0,96,15,Cimbalom,76,MidRadio,True
+0,96,24,Ukulele,77,MidRadio,True
+0,96,25,Mandolin,373,MidRadio,True
+0,96,38,Hammer,300,MU50,True
+0,96,81,Seq.Analog,166,MidRadio,True
+0,96,100,Smokey,350,MU50,True
+0,96,101,BellChoir,351,MidRadio,True
+0,96,105,Rabab,80,MidRadio,True
+0,96,107,Taisho-kin,8,MidRadio,True
+0,96,112,Bonang,9,MidRadio,True
+0,96,115,Castanets,230,MidRadio,True
+0,96,116,GranCassa,231,MidRadio,True
+0,97,12,Balimba,224,MidRadio,True
+0,97,14,Carillon,357,MidRadio,True
+0,97,15,Santur,227,MidRadio,True
+0,97,104,Tamboura,10,MidRadio,True
+0,97,105,Gopichant,81,MidRadio,True
+0,97,107,Kanoon,11,MidRadio,True
+0,97,111,Hichriki,334,MU50,True
+0,97,112,Altair,412,MidRadio,True
+0,97,114,GlassPerc.,228,MidRadio,True
+0,98,12,LogDrums,295,MidRadio,True
+0,98,105,Oud,12,MidRadio,True
+0,98,112,GamelanGongs,13,MidRadio,True
+0,98,114,ThaiBells,229,MidRadio,True
+0,99,112,StereoGamlan,14,MidRadio,True
+0,100,112,RamaCymbal,358,MidRadio,True
+0,112,0,Grand Piano,411,PSR-E343,False
+0,112,2,MidiGrand,410,MidRadio,False
+0,112,5,DX Modern,393,MidRadio,False
+0,112,16,JazzOrgan1,119,MidRadio,False
+0,112,18,RockOrgan1,153,MidRadio,False
+0,112,21,Musette,439,MidRadio,False
+0,112,22,Harmonica,168,MidRadio,False
+0,112,24,Classical Guitar,155,PSR-E343,False
+0,112,26,Jazz Guitar,101,PSR-E343,False
+0,112,27,CleanGuitar,138,MidRadio,False
+0,112,33,MellowFinger,142,MidRadio,False
+0,112,38,ResoBass,143,MidRadio,False
+0,112,48,Strings,140,MidRadio,False
+0,112,49,ChamberStrings,172,MidRadio,False
+0,112,57,SoloTrombone,391,MidRadio,False
+0,112,60,FrenchHorns,157,MidRadio,False
+0,112,85,Voice Lead,123,PSR-E343,False
+0,112,88,Fantasia,352,MidRadio,False
+0,112,100,Brightness,353,PSR-E343,False
+0,113,5,HyperTines,154,MidRadio,False
+0,113,19,ChapelOrgan1,176,MidRadio,False
+0,113,21,TuttiAccordion,136,MidRadio,False
+0,113,23,Bandoneon,177,PSR-E343,False
+0,113,39,Dance Bass,175,PSR-E343,False
+0,113,52,Vocal Ensemble,453,PSR-E343,False
+0,113,57,TbnSection,397,MidRadio,False
+0,113,62,80sBrass,179,MidRadio,False
+0,113,64,Sweet! SopranoSax,145,MidRadio,False
+0,113,75,Sweet! PanFlute,144,MidRadio,False
+0,113,94,Insomnia,654,PSR-3000,False
+0,113,100,Bell Pad,124,PSR-E343,False
+0,114,4,GalaxyEP,86,MidRadio,False
+0,114,28,Elec.Gtr / ElectricGtr,655,PSR-3000 / Tyros2,False
+0,114,33,FingerBass / ElectricBass,656,PSR-3000 / Tyros2,False
+0,114,66,Breathy Tenor Sax,316,PSR-E343,False
+0,114,73,Sweet! Flute,312,MidRadio,False
+0,114,84,Paraglide,657,PSR-3000,False
+0,114,94,Solaris,658,PSR-3000,False
+0,115,49,Marcato Strings,659,PSR-E343,False
+0,115,56,Sweet! Trumpet,320,MidRadio,False
+0,115,80,Vinylead,660,PSR-3000,False
+0,115,81,Analogon,158,MidRadio,False
+0,116,16,BrightDraw,319,MidRadio,False
+0,117,18,Cool! RotorOrgan,297,MidRadio,False
+0,117,27,60sClean,139,MidRadio,False
+0,117,28,Stratsphere / SlideClean,661,PSR-3000 / Tyros2,False
+0,117,49,Strings,662,PSR-3000 / Tyros2,False
+0,117,66,Sweet! TenorSax,311,MidRadio,False
+0,118,5,JazzChorus,663,PSR-3000,False
+0,118,18,Cool! Organ,310,MidRadio,False
+0,118,27,SolidGuitar,664,PSR-3000,False
+0,119,81,Fargo,178,MidRadio,False
+0,120,19,16'+4' Organ / OrganAccomp1,173,PSR-E333 / Tyros2,False
+0,121,19,16'+2' Organ / OrganAccomp2,174,PSR-E333 / Tyros2,False
+0,123,27,VintageOpen,665,PSR-3000,False
+0,125,27,VintageLead,666,Tyros2,False
+0,127,18,Theater Organ / FullTheatre,394,PSR-E343 / Tyros2,True
+64,0,0,CuttingNoise,87,MidRadio,True
+64,0,1,CuttingNoiz2,187,MidRadio,True
+64,0,3,StringSlap,88,MidRadio,True
+64,0,16,Fl.KeyClick,89,MidRadio,True
+64,0,32,Shower,90,MidRadio,True
+64,0,33,Thunder,188,MidRadio,True
+64,0,34,Wind,189,MidRadio,True
+64,0,35,Stream,120,MidRadio,True
+64,0,36,Bubble,91,MidRadio,True
+64,0,37,Feed,104,MidRadio,True
+64,0,48,Dog,105,MidRadio,True
+64,0,49,Horse,190,MidRadio,True
+64,0,50,BirdTweet2,191,MidRadio,True
+64,0,55,Maou,121,MidRadio,True
+64,0,64,PhoneCall,92,MidRadio,True
+64,0,65,DoorSqueak,106,MidRadio,True
+64,0,66,DoorSlam,107,MidRadio,True
+64,0,67,ScratchCut,93,MidRadio,True
+64,0,68,ScratchSplit,122,MidRadio,True
+64,0,69,WindChime,94,MidRadio,True
+64,0,70,TelphonRing2,108,MidRadio,True
+64,0,80,CarEngineIgn,95,MidRadio,True
+64,0,81,CarTiresSqel,96,MidRadio,True
+64,0,82,CarPassing,97,MidRadio,True
+64,0,83,CarCrash,194,MidRadio,True
+64,0,84,Siren,109,MidRadio,True
+64,0,85,Train,192,MidRadio,True
+64,0,86,JetPlane,98,MidRadio,True
+64,0,87,Starship,99,MidRadio,True
+64,0,88,Burst,193,MidRadio,True
+64,0,89,RollrCoaster,110,MidRadio,True
+64,0,90,Submarine,111,MidRadio,True
+64,0,96,Laugh,195,MidRadio,True
+64,0,97,Scream,100,MidRadio,True
+64,0,98,Punch,112,MidRadio,True
+64,0,99,Heartbeat,113,MidRadio,True
+64,0,100,FootSteps,114,MidRadio,True
+64,0,112,MachineGun,115,MidRadio,True
+64,0,113,LaserGun,116,MidRadio,True
+64,0,114,Explosion,196,MidRadio,True
+64,0,115,Firework,197,MidRadio,True
+118,0,0,Standard,745,GS,True
+118,0,8,Room,746,GS,True
+118,0,16,Power,747,GS,True
+118,0,24,Electronic,748,GS,True
+118,0,25,Analog,749,GS,True
+118,0,32,Jazz,750,GS,True
+118,0,40,Brush,751,GS,True
+118,0,48,Orchestra,752,GS,True
+118,0,56,SFX Kit,753,GS,True
+119,0,0,GrandPiano,587,GM capital,True
+119,0,1,BrightPiano,588,GM capital,True
+119,0,2,ElecGrandPno,533,GM capital,True
+119,0,3,Honkytonk,589,GM capital,True
+119,0,4,El.Piano1,576,GM capital,True
+119,0,5,El.Piano2,575,GM capital,True
+119,0,6,Harpsichord,577,GM capital,True
+119,0,7,Clavi.,582,GM capital,True
+119,0,8,Celesta,527,GM capital,True
+119,0,9,Glockenspiel,465,GM capital,True
+119,0,10,MusicBox,540,GM capital,True
+119,0,11,Vibraphone,541,GM capital,True
+119,0,12,Marimba,466,GM capital,True
+119,0,13,Xylophone,560,GM capital,True
+119,0,14,TubularBells,572,GM capital,True
+119,0,15,Dulcimer,467,GM capital,True
+119,0,16,DrawbarOrgan,557,GM capital,True
+119,0,17,Perc.Organ,506,GM capital,True
+119,0,18,RockOrgan,521,GM capital,True
+119,0,19,ChurchOrgan,536,GM capital,True
+119,0,20,ReedOrgan,507,GM capital,True
+119,0,21,Accordion,468,GM capital,True
+119,0,22,Harmonica,469,GM capital,True
+119,0,23,TangoAccord,470,GM capital,True
+119,0,24,NylonGuitar,524,GM capital,True
+119,0,25,SteelGuitar,522,GM capital,True
+119,0,26,JazzGuitar,578,GM capital,True
+119,0,27,CleanGuitar,579,GM capital,True
+119,0,28,MutedGuitar,523,GM capital,True
+119,0,29,Overdriven,580,GM capital,True
+119,0,30,Distortion,581,GM capital,True
+119,0,31,GtrHarmonics,504,GM capital,True
+119,0,32,AcousticBass,529,GM capital,True
+119,0,33,FingerBass,519,GM capital,True
+119,0,34,PickBass,515,GM capital,True
+119,0,35,FretlessBass,520,GM capital,True
+119,0,36,SlapBass1,491,GM capital,True
+119,0,37,SlapBass2,534,GM capital,True
+119,0,38,SynthBass1,471,GM capital,True
+119,0,39,SynthBass2,472,GM capital,True
+119,0,40,Violin,530,GM capital,True
+119,0,41,Viola,542,GM capital,True
+119,0,42,Cello,508,GM capital,True
+119,0,43,Contrabass,543,GM capital,True
+119,0,44,Trem.Strings,473,GM capital,True
+119,0,45,PizzicatoStr,558,GM capital,True
+119,0,46,Orch.Harp,492,GM capital,True
+119,0,47,Timpani,464,GM capital,True
+119,0,48,Strings1,517,GM capital,True
+119,0,49,Strings2,525,GM capital,True
+119,0,50,SynStrings1,516,GM capital,True
+119,0,51,SynStrings2,514,GM capital,True
+119,0,52,ChoirAahs,590,GM capital,True
+119,0,53,VoiceOohs,539,GM capital,True
+119,0,54,SynthVoice,567,GM capital,True
+119,0,55,OrchestraHit,505,GM capital,True
+119,0,56,Trumpet,585,GM capital,True
+119,0,57,Trombone,583,GM capital,True
+119,0,58,Tuba,584,GM capital,True
+119,0,59,MutedTrumpet,555,GM capital,True
+119,0,60,FrenchHorn,556,GM capital,True
+119,0,61,BrassSection,586,GM capital,True
+119,0,62,SynthBrass1,499,GM capital,True
+119,0,63,SynthBrass2,513,GM capital,True
+119,0,64,SopranoSax,474,GM capital,True
+119,0,65,AltoSax,475,GM capital,True
+119,0,66,TenorSax,503,GM capital,True
+119,0,67,BaritoneSax,476,GM capital,True
+119,0,68,Oboe,564,GM capital,True
+119,0,69,EnglishHorn,573,GM capital,True
+119,0,70,Bassoon,554,GM capital,True
+119,0,71,Clarinet,553,GM capital,True
+119,0,72,Piccolo,477,GM capital,True
+119,0,73,Flute,528,GM capital,True
+119,0,74,Recorder,478,GM capital,True
+119,0,75,PanFlute,561,GM capital,True
+119,0,76,BlownBottle,563,GM capital,True
+119,0,77,Shakuhachi,562,GM capital,True
+119,0,78,Whistle,479,GM capital,True
+119,0,79,Ocarina,480,GM capital,True
+119,0,80,SquareLead,481,GM capital,True
+119,0,81,SawtoothLead,482,GM capital,True
+119,0,82,CalliopeLead,568,GM capital,True
+119,0,83,ChiffLead,483,GM capital,True
+119,0,84,CharangLead,484,GM capital,True
+119,0,85,VoiceLead,493,GM capital,True
+119,0,86,FifthsLead,485,GM capital,True
+119,0,87,Bass&Lead,494,GM capital,True
+119,0,88,NewAgePad,518,GM capital,True
+119,0,89,WarmPad,486,GM capital,True
+119,0,90,PolySynthPad,487,GM capital,True
+119,0,91,ChoirPad,574,GM capital,True
+119,0,92,BowedPad,488,GM capital,True
+119,0,93,MetallicPad,489,GM capital,True
+119,0,94,HaloPad,569,GM capital,True
+119,0,95,SweepPad,490,GM capital,True
+119,0,96,Rain,559,GM capital,True
+119,0,97,SoundTrack,537,GM capital,True
+119,0,98,Crystal,495,GM capital,True
+119,0,99,Atmosphere,509,GM capital,True
+119,0,100,Brightness,570,GM capital,True
+119,0,101,Goblins,552,GM capital,True
+119,0,102,Echoes,571,GM capital,True
+119,0,103,Sci-Fi,544,GM capital,True
+119,0,104,Sitar,551,GM capital,True
+119,0,105,Banjo,500,GM capital,True
+119,0,106,Shamisen,550,GM capital,True
+119,0,107,Koto,549,GM capital,True
+119,0,108,Kalimba,548,GM capital,True
+119,0,109,Bagpipe,565,GM capital,True
+119,0,110,Fiddle,545,GM capital,True
+119,0,111,Shanai,566,GM capital,True
+119,0,112,TinkleBell,547,GM capital,True
+119,0,113,Agogo,546,GM capital,True
+119,0,114,SteelDrums,501,GM capital,True
+119,0,115,Woodblock,463,GM capital,True
+119,0,116,TaikoDrum,496,GM capital,True
+119,0,117,MelodicTom,510,GM capital,True
+119,0,118,SynthDrum,538,GM capital,True
+119,0,119,Rev.Cymbal,497,GM capital,True
+119,0,120,GtrFretNoise,532,GM capital,True
+119,0,121,BreathNoise,531,GM capital,True
+119,0,122,Seashore,526,GM capital,True
+119,0,123,BirdTweet,511,GM capital,True
+119,0,124,TelephonRing,535,GM capital,True
+119,0,125,Helicopter,512,GM capital,True
+119,0,126,Applause,498,GM capital,True
+119,0,127,Gunshot,502,GM capital,True
+119,1,38,SynBa101,591,GS,True
+119,1,57,Trombon2,592,GS,True
+119,1,60,FrHorn 2,593,GS,True
+119,1,80,SquareWv,594,GS,True
+119,1,81,Saw Wave,595,GS,True
+119,1,98,SynMalet,596,GS,True
+119,1,102,EchoBell,631,GS,True
+119,1,104,Sitar 2,597,GS,True
+119,1,120,CutNoise,598,GS,True
+119,1,121,Fl.KClik,599,GS,True
+119,1,122,Shower,600,GS,True
+119,1,123,Dog Woof,601,GS,True
+119,1,124,PhonCall,602,GS,True
+119,1,125,CarStart,603,GS,True
+119,1,126,LaughVox,604,GS,True
+119,1,127,MchinGun,605,GS,True
+119,2,102,Echo Pan,606,GS,True
+119,2,120,Str.Slap,607,GS,True
+119,2,122,Thunder,608,GS,True
+119,2,123,HorseGlp,609,GS,True
+119,2,124,DoorSqek,610,GS,True
+119,2,125,CarTyreS,611,GS,True
+119,2,126,ScreamVx,612,GS,True
+119,2,127,LaserGun,613,GS,True
+119,3,122,Wind,614,GS,True
+119,3,123,BirdTwit,615,GS,True
+119,3,124,DoorSlam,616,GS,True
+119,3,125,Car Pass,617,GS,True
+119,3,126,Punch,618,GS,True
+119,3,127,Xplosion,619,GS,True
+119,4,122,Stream,620,GS,True
+119,4,124,ScratchC,621,GS,True
+119,4,125,CarCrash,622,GS,True
+119,4,126,Heart,623,GS,True
+119,5,122,Bubble,624,GS,True
+119,5,124,WindChim,625,GS,True
+119,5,125,Siren,626,GS,True
+119,5,126,Footstep,627,GS,True
+119,6,125,Train,628,GS,True
+119,7,125,JetPlane,629,GS,True
+119,8,0,Piano 1w,667,GS,True
+119,8,1,Piano 2w,668,GS,True
+119,8,2,Piano 3w,669,GS,True
+119,8,3,HnkyTk w,670,GS,True
+119,8,4,Det.EP 1,671,GS,True
+119,8,5,Det.EP 2,672,GS,True
+119,8,6,CplHapsi,673,GS,True
+119,8,11,Vib. w,674,GS,True
+119,8,12,Marmba w,675,GS,True
+119,8,14,ChrchBel,676,GS,True
+119,8,16,DetDrwOr,678,GS,True
+119,8,17,DetPrcOr,677,GS,True
+119,8,19,ChurOrg2,679,GS,True
+119,8,21,AccordIt,680,GS,True
+119,8,24,Ukulele,681,GS,True
+119,8,25,12StrGtr,682,GS,True
+119,8,26,HawaiiGt,683,GS,True
+119,8,27,ChorusGt,684,GS,True
+119,8,28,Funk Gtr,685,GS,True
+119,8,30,FeedbkGt,686,GS,True
+119,8,31,GtFeedbk,687,GS,True
+119,8,38,SynBass3,688,GS,True
+119,8,39,SynBass4,689,GS,True
+119,8,40,SlwVioln,690,GS,True
+119,8,48,Orch.Str,691,GS,True
+119,8,50,Syn.Str3,692,GS,True
+119,8,61,BrsSect2,693,GS,True
+119,8,62,SynBras3,694,GS,True
+119,8,63,SynBras4,695,GS,True
+119,8,80,SineWave,696,GS,True
+119,8,81,Dr. Lead,697,GS,True
+119,8,107,Taisho,698,GS,True
+119,8,115,Castanet,699,GS,True
+119,8,116,ConcrtBD,700,GS,True
+119,8,117,MeloTom2,701,GS,True
+119,8,118,808 Tom,702,GS,True
+119,8,125,Starship,703,GS,True
+119,9,14,Carillon,704,GS,True
+119,9,118,ElecPerc,705,GS,True
+119,9,125,Burst,706,GS,True
+119,16,0,Piano 1d,707,GS,True
+119,16,4,EPiano1v,708,GS,True
+119,16,5,ElPno 2v,709,GS,True
+119,16,6,Harpsi.w,710,GS,True
+119,16,16,60sDrOrg,723,GS,True
+119,16,19,ChurOrg3,711,GS,True
+119,16,24,NylnGt.o,712,GS,True
+119,16,25,Mandolin,713,GS,True
+119,16,28,FunkGtr2,714,GS,True
+119,16,39,RubberBa,715,GS,True
+119,16,62,AnalgBrs,716,GS,True
+119,16,63,Ana.Brs2,717,GS,True
+119,24,4,60sElPno,718,GS,True
+119,24,6,Harpsi.o,719,GS,True
+119,32,16,DrawOrg2,720,GS,True
+119,32,17,PercOrg2,721,GS,True
+119,32,24,NylonGt2,722,GS,True
+119,32,52,ChoirAh2,630,GS,True
+120,0,0,StandardSet,736,GM2 (PSR-3000),True
+120,0,8,RoomSet,737,GM2 (PSR-3000),False
+120,0,16,PowerSet,738,GM2 (PSR-3000),False
+120,0,24,ElectroSet,739,GM2 (PSR-3000),False
+120,0,25,AnalogSet,740,GM2 (PSR-3000),False
+120,0,32,JazzSet,741,GM2 (PSR-3000),False
+120,0,40,BrushSet,742,GM2 (PSR-3000),False
+120,0,48,OrchestraSet,743,GM2 (PSR-3000),False
+120,0,56,SFXSet,744,GM2 (PSR-3000),False
+121,0,0,GrandPiano,402,GM2 (PSR-3000),True
+121,0,1,BrightPiano,403,GM2 (PSR-3000),True
+121,0,2,ElecGrandPno,180,GM2 (PSR-3000),True
+121,0,3,Honkytonk,404,GM2 (PSR-3000),True
+121,0,4,El.Piano1,364,GM2 (PSR-3000),True
+121,0,5,El.Piano2,363,GM2 (PSR-3000),True
+121,0,6,Harpsichord,368,GM2 (PSR-3000),True
+121,0,7,Clavi.,387,GM2 (PSR-3000),True
+121,0,8,Celesta,161,GM2 (PSR-3000),True
+121,0,9,Glockenspiel,34,GM2 (PSR-3000),True
+121,0,10,MusicBox,198,GM2 (PSR-3000),True
+121,0,11,Vibraphone,199,GM2 (PSR-3000),True
+121,0,12,Marimba,35,GM2 (PSR-3000),True
+121,0,13,Xylophone,321,GM2 (PSR-3000),True
+121,0,14,TubularBells,354,GM2 (PSR-3000),True
+121,0,15,Dulcimer,36,GM2 (PSR-3000),True
+121,0,16,DrawbarOrgan,286,GM2 (PSR-3000),True
+121,0,17,Perc.Organ,117,GM2 (PSR-3000),True
+121,0,18,RockOrgan,150,GM2 (PSR-3000),True
+121,0,19,ChurchOrgan,183,GM2 (PSR-3000),True
+121,0,20,ReedOrgan,126,GM2 (PSR-3000),True
+121,0,21,Accordion,37,GM2 (PSR-3000),True
+121,0,22,Harmonica,38,GM2 (PSR-3000),True
+121,0,23,TangoAccord,39,GM2 (PSR-3000),True
+121,0,24,NylonGuitar,156,GM2 (PSR-3000),True
+121,0,25,SteelGuitar,151,GM2 (PSR-3000),True
+121,0,26,JazzGuitar,374,GM2 (PSR-3000),True
+121,0,27,CleanGuitar,376,GM2 (PSR-3000),True
+121,0,28,MutedGuitar,152,GM2 (PSR-3000),True
+121,0,29,Overdriven,377,GM2 (PSR-3000),True
+121,0,30,Distortion,379,GM2 (PSR-3000),True
+121,0,31,GtrHarmonics,102,GM2 (PSR-3000),True
+121,0,32,AcousticBass,167,GM2 (PSR-3000),True
+121,0,33,FingerBass,148,GM2 (PSR-3000),True
+121,0,34,PickBass,137,GM2 (PSR-3000),True
+121,0,35,FretlessBass,149,GM2 (PSR-3000),True
+121,0,36,SlapBass1,65,GM2 (PSR-3000),True
+121,0,37,SlapBass2,181,GM2 (PSR-3000),True
+121,0,38,SynthBass1,40,GM2 (PSR-3000),True
+121,0,39,SynthBass2,41,GM2 (PSR-3000),True
+121,0,40,Violin,169,GM2 (PSR-3000),True
+121,0,41,Viola,200,GM2 (PSR-3000),True
+121,0,42,Cello,127,GM2 (PSR-3000),True
+121,0,43,Contrabass,201,GM2 (PSR-3000),True
+121,0,44,Trem.Strings,42,GM2 (PSR-3000),True
+121,0,45,PizzicatoStr,296,GM2 (PSR-3000),True
+121,0,46,Orch.Harp,66,GM2 (PSR-3000),True
+121,0,47,Timpani,32,GM2 (PSR-3000),True
+121,0,48,Strings1,146,GM2 (PSR-3000),True
+121,0,49,Strings2,159,GM2 (PSR-3000),True
+121,0,50,SynStrings1,141,GM2 (PSR-3000),True
+121,0,51,SynStrings2,135,GM2 (PSR-3000),True
+121,0,52,ChoirAahs,360,GM2 (PSR-3000),True
+121,0,53,VoiceOohs,186,GM2 (PSR-3000),True
+121,0,54,SynthVoice,335,GM2 (PSR-3000),True
+121,0,55,OrchestraHit,103,GM2 (PSR-3000),True
+121,0,56,Trumpet,395,GM2 (PSR-3000),True
+121,0,57,Trombone,389,GM2 (PSR-3000),True
+121,0,58,Tuba,392,GM2 (PSR-3000),True
+121,0,59,MutedTrumpet,213,GM2 (PSR-3000),True
+121,0,60,FrenchHorn,214,GM2 (PSR-3000),True
+121,0,61,BrassSection,398,GM2 (PSR-3000),True
+121,0,62,SynthBrass1,74,GM2 (PSR-3000),True
+121,0,63,SynthBrass2,134,GM2 (PSR-3000),True
+121,0,64,SopranoSax,44,GM2 (PSR-3000),True
+121,0,65,AltoSax,45,GM2 (PSR-3000),True
+121,0,66,TenorSax,85,GM2 (PSR-3000),True
+121,0,67,BaritoneSax,46,GM2 (PSR-3000),True
+121,0,68,Oboe,331,GM2 (PSR-3000),True
+121,0,69,EnglishHorn,359,GM2 (PSR-3000),True
+121,0,70,Bassoon,212,GM2 (PSR-3000),True
+121,0,71,Clarinet,211,GM2 (PSR-3000),True
+121,0,72,Piccolo,48,GM2 (PSR-3000),True
+121,0,73,Flute,163,GM2 (PSR-3000),True
+121,0,74,Recorder,49,GM2 (PSR-3000),True
+121,0,75,PanFlute,325,GM2 (PSR-3000),True
+121,0,76,BlownBottle,327,GM2 (PSR-3000),True
+121,0,77,Shakuhachi,326,GM2 (PSR-3000),True
+121,0,78,Whistle,50,GM2 (PSR-3000),True
+121,0,79,Ocarina,51,GM2 (PSR-3000),True
+121,0,80,SquareLead,52,GM2 (PSR-3000),True
+121,0,81,SawtoothLead,53,GM2 (PSR-3000),True
+121,0,82,CalliopeLead,336,GM2 (PSR-3000),True
+121,0,83,ChiffLead,54,GM2 (PSR-3000),True
+121,0,84,CharangLead,55,GM2 (PSR-3000),True
+121,0,85,VoiceLead,67,GM2 (PSR-3000),True
+121,0,86,FifthsLead,56,GM2 (PSR-3000),True
+121,0,87,Bass&Lead,68,GM2 (PSR-3000),True
+121,0,88,NewAgePad,147,GM2 (PSR-3000),True
+121,0,89,WarmPad,60,GM2 (PSR-3000),True
+121,0,90,PolySynthPad,61,GM2 (PSR-3000),True
+121,0,91,ChoirPad,361,GM2 (PSR-3000),True
+121,0,92,BowedPad,62,GM2 (PSR-3000),True
+121,0,93,MetallicPad,63,GM2 (PSR-3000),True
+121,0,94,HaloPad,337,GM2 (PSR-3000),True
+121,0,95,SweepPad,64,GM2 (PSR-3000),True
+121,0,96,Rain,317,GM2 (PSR-3000),True
+121,0,97,SoundTrack,184,GM2 (PSR-3000),True
+121,0,98,Crystal,69,GM2 (PSR-3000),True
+121,0,99,Atmosphere,128,GM2 (PSR-3000),True
+121,0,100,Brightness,338,GM2 (PSR-3000),True
+121,0,101,Goblins,210,GM2 (PSR-3000),True
+121,0,102,Echoes,339,GM2 (PSR-3000),True
+121,0,103,Sci-Fi,202,GM2 (PSR-3000),True
+121,0,104,Sitar,209,GM2 (PSR-3000),True
+121,0,105,Banjo,75,GM2 (PSR-3000),True
+121,0,106,Shamisen,208,GM2 (PSR-3000),True
+121,0,107,Koto,207,GM2 (PSR-3000),True
+121,0,108,Kalimba,206,GM2 (PSR-3000),True
+121,0,109,Bagpipe,332,GM2 (PSR-3000),True
+121,0,110,Fiddle,203,GM2 (PSR-3000),True
+121,0,111,Shanai,333,GM2 (PSR-3000),True
+121,0,112,TinkleBell,205,GM2 (PSR-3000),True
+121,0,113,Agogo,204,GM2 (PSR-3000),True
+121,0,114,SteelDrums,82,GM2 (PSR-3000),True
+121,0,115,Woodblock,31,GM2 (PSR-3000),True
+121,0,116,TaikoDrum,71,GM2 (PSR-3000),True
+121,0,117,MelodicTom,130,GM2 (PSR-3000),True
+121,0,118,SynthDrum,185,GM2 (PSR-3000),True
+121,0,119,Rev.Cymbal,72,GM2 (PSR-3000),True
+121,0,120,GtrFretNoise,171,GM2 (PSR-3000),True
+121,0,121,BreathNoise,170,GM2 (PSR-3000),True
+121,0,122,Seashore,160,GM2 (PSR-3000),True
+121,0,123,BirdTweet,131,GM2 (PSR-3000),True
+121,0,124,TelephonRing,182,GM2 (PSR-3000),True
+121,0,125,Helicopter,132,GM2 (PSR-3000),True
+121,0,126,Applause,73,GM2 (PSR-3000),True
+121,0,127,Gunshot,84,GM2 (PSR-3000),True
+121,1,0,GrandPianoW,405,GM2 (PSR-3000),True
+121,1,1,BrightPianoW,406,GM2 (PSR-3000),True
+121,1,2,ElecGrandPW,133,GM2 (PSR-3000),True
+121,1,3,HonkytonkW,407,GM2 (PSR-3000),True
+121,1,4,DetunedEP1,640,GM2 (PSR-3000),True
+121,1,5,DetunedEP2,639,GM2 (PSR-3000),True
+121,1,6,Harpsi.OctMx,371,GM2 (PSR-3000),True
+121,1,7,PulseClavi.,641,GM2 (PSR-3000),True
+121,1,11,VibraphoneW,222,GM2 (PSR-3000),True
+121,1,12,MarimbaW,221,GM2 (PSR-3000),True
+121,1,14,ChurchBells,417,GM2 (PSR-3000),True
+121,1,16,DetDrawOrgan,243,GM2 (PSR-3000),True
+121,1,17,DetPercOrgan,235,GM2 (PSR-3000),True
+121,1,19,ChrchOrgOctM,314,GM2 (PSR-3000),True
+121,1,20,PuffOrgan,257,GM2 (PSR-3000),True
+121,1,21,Accordion2,418,GM2 (PSR-3000),True
+121,1,24,Ukulele,77,GM2 (PSR-3000),True
+121,1,25,12StrGuitar,384,GM2 (PSR-3000),True
+121,1,26,PedlSteelGtr,454,GM2 (PSR-3000),True
+121,1,27,DetCleanGtr,261,GM2 (PSR-3000),True
+121,1,28,FunkGuitar,279,GM2 (PSR-3000),True
+121,1,29,GuitarPinch,378,GM2 (PSR-3000),True
+121,1,30,FeedbackGtr,380,GM2 (PSR-3000),True
+121,1,31,GtrFeedback,249,GM2 (PSR-3000),True
+121,1,33,FingerSlap,386,GM2 (PSR-3000),True
+121,1,38,WarmSyBass,419,GM2 (PSR-3000),True
+121,1,39,AttackBass,267,GM2 (PSR-3000),True
+121,1,40,SlwAtkViolin,219,GM2 (PSR-3000),True
+121,1,46,YangChin,43,GM2 (PSR-3000),True
+121,1,48,StringsBrass,401,GM2 (PSR-3000),True
+121,1,50,SynStrings3,440,GM2 (PSR-3000),True
+121,1,52,ChoirAahs2,420,GM2 (PSR-3000),True
+121,1,53,Humming,441,GM2 (PSR-3000),True
+121,1,54,AnalogVoice,268,GM2 (PSR-3000),True
+121,1,55,BassHitPlus,455,GM2 (PSR-3000),True
+121,1,56,DarkTpSoft,632,GM2 (PSR-3000),True
+121,1,57,Trombone2,390,GM2 (PSR-3000),True
+121,1,59,MuteTrumpet2,642,GM2 (PSR-3000),True
+121,1,60,FrenchHorn2,78,GM2 (PSR-3000),True
+121,1,61,BrassSect2,421,GM2 (PSR-3000),True
+121,1,62,SynthBrass3,422,GM2 (PSR-3000),True
+121,1,63,SynthBrass4,423,GM2 (PSR-3000),True
+121,1,80,SquareLead2,217,GM2 (PSR-3000),True
+121,1,81,SawtoothLd2,164,GM2 (PSR-3000),True
+121,1,84,WireLead,415,GM2 (PSR-3000),True
+121,1,87,SoftWhirl,643,GM2 (PSR-3000),True
+121,1,89,SinePad,416,GM2 (PSR-3000),True
+121,1,91,ItopiaPad,644,GM2 (PSR-3000),True
+121,1,98,SynthMallet,424,GM2 (PSR-3000),True
+121,1,102,EchoBell,458,GM2 (PSR-3000),True
+121,1,104,Sitar2,645,GM2 (PSR-3000),True
+121,1,107,TaishoKoto,8,GM2 (PSR-3000),True
+121,1,115,Castanets,636,GM2 (PSR-3000),True
+121,1,116,ConcertBD,637,GM2 (PSR-3000),True
+121,1,117,MelodicTom2,226,GM2 (PSR-3000),True
+121,1,118,RhythmBoxTom,292,GM2 (PSR-3000),True
+121,1,120,GtrCutNoise,87,GM2 (PSR-3000),True
+121,1,121,Fl.KeyClick,89,GM2 (PSR-3000),True
+121,1,122,Rain,90,GM2 (PSR-3000),True
+121,1,123,Dog,105,GM2 (PSR-3000),True
+121,1,124,TelRing2,92,GM2 (PSR-3000),True
+121,1,125,CarEngine,95,GM2 (PSR-3000),True
+121,1,126,Laughing,195,GM2 (PSR-3000),True
+121,1,127,MachineGun,115,GM2 (PSR-3000),True
+121,2,0,GrandPianoD,425,GM2 (PSR-3000),True
+121,2,4,EP1VeloMix,426,GM2 (PSR-3000),True
+121,2,5,EP2VeloMix,427,GM2 (PSR-3000),True
+121,2,6,HarpsichordW,646,GM2 (PSR-3000),True
+121,2,14,Carillon,357,GM2 (PSR-3000),True
+121,2,16,It60'sOrgan,287,GM2 (PSR-3000),True
+121,2,17,Perc.Organ2,236,GM2 (PSR-3000),True
+121,2,19,DetChurchOrg,21,GM2 (PSR-3000),True
+121,2,24,NylonGtrKOff,638,GM2 (PSR-3000),True
+121,2,25,Mandolin,373,GM2 (PSR-3000),True
+121,2,27,MidToneGtr,635,GM2 (PSR-3000),True
+121,2,28,MutedV-SwGtr,428,GM2 (PSR-3000),True
+121,2,30,DstRhythmGtr,647,GM2 (PSR-3000),True
+121,2,38,ResoSynhBass,429,GM2 (PSR-3000),True
+121,2,39,RubberBass,430,GM2 (PSR-3000),True
+121,2,48,60'sStrings,648,GM2 (PSR-3000),True
+121,2,55,6thHit,456,GM2 (PSR-3000),True
+121,2,57,BriteTrombon,633,GM2 (PSR-3000),True
+121,2,62,AnaSynBrass1,431,GM2 (PSR-3000),True
+121,2,63,AnaSynBrass2,432,GM2 (PSR-3000),True
+121,2,80,SineLead,59,GM2 (PSR-3000),True
+121,2,81,SawPulseLead,459,GM2 (PSR-3000),True
+121,2,102,EchoPan,433,GM2 (PSR-3000),True
+121,2,118,ElectricDrum,234,GM2 (PSR-3000),True
+121,2,120,StringSlap,88,GM2 (PSR-3000),True
+121,2,122,Thunder,188,GM2 (PSR-3000),True
+121,2,123,HorseGallop,190,GM2 (PSR-3000),True
+121,2,124,DoorCreaking,106,GM2 (PSR-3000),True
+121,2,125,CarStop,96,GM2 (PSR-3000),True
+121,2,126,Screaming,100,GM2 (PSR-3000),True
+121,2,127,Lasergun,116,GM2 (PSR-3000),True
+121,3,4,60'sEl.Piano,434,GM2 (PSR-3000),True
+121,3,5,EPLegend,435,GM2 (PSR-3000),True
+121,3,6,Harpsi.KOff,634,GM2 (PSR-3000),True
+121,3,16,DrawbarOrg2,436,GM2 (PSR-3000),True
+121,3,24,NylonGuitar2,460,GM2 (PSR-3000),True
+121,3,25,Steel&Body,260,GM2 (PSR-3000),True
+121,3,28,JazzMan,649,GM2 (PSR-3000),True
+121,3,38,ClaviBass,437,GM2 (PSR-3000),True
+121,3,39,AttackPulse,442,GM2 (PSR-3000),True
+121,3,55,EuroHit,457,GM2 (PSR-3000),True
+121,3,62,JumpBrass,461,GM2 (PSR-3000),True
+121,3,81,DoublSawLead,443,GM2 (PSR-3000),True
+121,3,122,Wind,189,GM2 (PSR-3000),True
+121,3,123,BirdTweet2,191,GM2 (PSR-3000),True
+121,3,124,Door,107,GM2 (PSR-3000),True
+121,3,125,CarPass,97,GM2 (PSR-3000),True
+121,3,126,Punch,112,GM2 (PSR-3000),True
+121,3,127,Explosion,196,GM2 (PSR-3000),True
+121,4,5,EPPhase,438,GM2 (PSR-3000),True
+121,4,38,Hammer,462,GM2 (PSR-3000),True
+121,4,81,Seq.Analog,166,GM2 (PSR-3000),True
+121,4,122,Stream,120,GM2 (PSR-3000),True
+121,4,124,Scratch,650,GM2 (PSR-3000),True
+121,4,125,CarCrash,651,GM2 (PSR-3000),True
+121,4,126,HeartBeat,113,GM2 (PSR-3000),True
+121,5,122,Bubble,91,GM2 (PSR-3000),True
+121,5,124,WindChime,652,GM2 (PSR-3000),True
+121,5,125,Siren,653,GM2 (PSR-3000),True
+121,5,126,Footsteps,114,GM2 (PSR-3000),True
+121,6,125,Train,192,GM2 (PSR-3000),True
+121,7,125,Jetplane,98,GM2 (PSR-3000),True
+121,8,125,Starship,99,GM2 (PSR-3000),True
+121,9,125,BurstNoise,193,GM2 (PSR-3000),True
+126,0,0,SFX Kit1,240,MidRadio,True
+126,0,1,SFX Kit2,241,MidRadio,True
+127,0,0,StandardKit1,726,MidRadio,True
+127,0,1,StandardKit2,727,MidRadio,True
+127,0,8,RoomKit,728,MidRadio,True
+127,0,16,RockKit,729,MidRadio,True
+127,0,24,ElectroKit,730,MidRadio,True
+127,0,25,AnalogKit,731,MidRadio,True
+127,0,32,JazzKit,732,MidRadio,True
+127,0,40,BrushKit,733,MidRadio,True
+127,0,48,SymphonyKit,734,MidRadio,True
+127,0,112,DanceKit,735,MidRadio,False

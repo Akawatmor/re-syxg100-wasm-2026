@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SYXG2026 · MIDI player</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#edf3ee;font:16px/1.6 system-ui,sans-serif}
+main{max-width:760px;margin:9vh auto;padding:0 24px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #42535c}
+h1{letter-spacing:.04em;font-size:clamp(24px,6vw,38px)}small{color:#9eb3c0}section{padding:28px 0;display:flex;gap:18px;flex-wrap:wrap}
+label{display:grid;gap:6px;flex:1}input,select,button{font:inherit;padding:12px;border-radius:6px;border:1px solid #536674;background:#192832;color:inherit}
+input{width:100%}button{cursor:pointer;font-weight:600;padding:10px 24px}button:first-of-type{background:#a2edc2;color:#132820}
+button:disabled{opacity:.45;cursor:default}progress{display:block;width:100%;accent-color:#a2edc2;height:8px}output{display:block;padding-top:14px;color:#a2edc2}
+</style>
+<main>
+<header><h1>SYXG2026</h1><small>AWM2 · PVL · SG</small></header>
+<p>Choose a local MIDI file to play with WebAssembly SIMD128.</p>
+<input type="file" accept=".mid,.midi" id="file">
+<section>
+<label>Initial mode<select id="mode"><option value="auto">Follow MIDI file</option><option value="xg">XG</option><option value="gm">GM</option><option value="gm2">GM2</option><option value="gs">GS</option><option value="mt32">MT-32 Compat</option></select></label>
+<label>Voice map<select id="map"><option value="native">Native</option><option value="basic">Basic</option></select></label>
+</section>
+<small>MIDI events can change the mode and voice map during playback.</small>
+<p><label style="display:flex;align-items:center"><input style="width:auto" type="checkbox" id="prebuffer">Prebuffer audio to reduce dropouts</label>
+<small>Buffer up to 128 MiB (about 6 minutes and 20 seconds). Disable for a faster start.</small></p>
+<section><button id="play">Play</button><button id="stop" disabled>Stop</button></section>
+<progress id="progress" max="1" value="0"></progress>
+<output id="status">DSP 44.1 kHz</output>
+</main>
+<script type="module">
+import {requireSimd} from './simd.mjs';
+import {openAudio} from './output.mjs';
+const el=id=>document.getElementById(id);
+let current;
+try{requireSimd();}catch(err){el('play').disabled=true;el('status').textContent=err.message;}
+async function stop(message){
+ const run=current;if(!run)return;current=null;
+ if(run.node){run.node.port.onmessage=null;run.node.disconnect();}
+ run.worker?.terminate();await run.ctx.close();
+ el('play').disabled=false;el('stop').disabled=true;el('status').textContent=message;
+}
+el('stop').onclick=()=>stop('Stopped');
+el('play').onclick=async()=>{
+ const file=el('file').files[0];
+ if(!file){el('status').textContent='Choose a MIDI file';return;}
+ const run=current={ctx:openAudio()};
+ el('play').disabled=true;el('stop').disabled=false;el('progress').value=0;
+ try{
+   await run.ctx.resume();
+   el('status').textContent='Loading engines and sound banks';
+   const [data,module]=await Promise.all([file.arrayBuffer(),
+     WebAssembly.compileStreaming(fetch('./syxg2026.wasm')),run.ctx.audioWorklet.addModule('./output-worklet.js')]);
+   if(current!==run)return;
+   const worker=run.worker=new Worker('./render-worker.mjs',{type:'module'});
+   const node=run.node=new AudioWorkletNode(run.ctx,'xg-output',{numberOfInputs:0,numberOfOutputs:1,
+     outputChannelCount:[2],processorOptions:{module}});
+   let frames=1,preload=1,playing=false;
+   worker.onmessage=({data})=>{
+     if(current!==run)return;
+     if(data.error){stop(data.error);return;}
+     if(data.frames&&!data.done){frames=data.frames;preload=data.preload;}
+     if(data.rendered&&!playing){
+       el('progress').value=Math.min(1,data.rendered/preload);
+       el('status').textContent='Buffering '+Math.min(100,Math.floor(data.rendered/preload*100))+'%';
+     }
+     if(data.queued&&!playing){playing=true;el('status').textContent='DSP 44.1 kHz  →  '+run.ctx.sampleRate/1000+' kHz · AWM2';}
+     if(data.queued)el('progress').value=data.queued/frames;
+     if(data.done)stop('Finished · Buffer underruns '+data.underruns);
+   };
+   worker.onerror=e=>{if(current===run)stop(e.message);};
+   node.onprocessorerror=()=>{if(current===run)stop('AudioWorklet stopped');};
+   worker.postMessage({file:data,port:node.port,prebuffer:el('prebuffer').checked,mode:el('mode').value,map:el('map').value},[data,node.port]);
+   node.connect(run.ctx.destination);
+ }catch(err){if(current===run)stop(err.message);}
+};
+</script>
+</html>
