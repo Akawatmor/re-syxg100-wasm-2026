@@ -37,11 +37,20 @@ function pump(){
     if(!eof&&!scheduled){scheduled=true;setTimeout(fill,0);}
   }
 }
+let levels;
 onmessage=async({data})=>{
+  if(data.gains){
+    levels=data.gains;
+    if(!data.file){engine?.setLevels(levels);return;}
+  }
   try{
     const {events,frames}=parseMidi(data.file);
 
     engine=await loadSynth();port=data.port;
+    if(levels){
+      engine.setLevels(levels,true);
+      if(!data.prebuffer){capacity=5;startAt=4;}
+    }
     engine.profile={workers:1,awm:0,pvl:0,sg:0,peakPvl:0,sgSkipped:0,pvlSkipped:0,peakHeldNotes:0,trace:!!data.trace};
     if(data.mode!=='auto')engine.reset(data.mode,data.map);
     else engine.send([240,67,16,73,0,0,18,data.map==='native'?1:0,247]);
@@ -67,3 +76,5 @@ onmessage=async({data})=>{
     };
   }catch(e){postMessage({error:e.message});}
 };
+
+

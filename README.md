@@ -4,7 +4,13 @@ I work on this in my spare time for fun. I wanted to see how much of an old Yama
 
 This is an independent, experimental project. Yamaha has no affiliation with it. The year in the repository name identifies this experiment. It is not an official Yamaha product or release.
 
-**Source-only snapshot.** You can run the public tests immediately. Building a playable synthesizer also requires specific private captures, converted sound data and generated code. A clean checkout cannot play MIDI on its own. See [Build and inputs](BUILD.md) before installing toolchains.
+**Source and demo recordings.** You can run the public tests immediately. Building a playable synthesizer also requires specific private captures, converted sound data and generated code. A clean checkout cannot play MIDI on its own. See [Build and inputs](BUILD.md) before installing toolchains.
+
+## Current PVL playback limitation
+
+**For real-time playback, I recommend using at most two simultaneous PVL instrument parts.** On my setup, adding a third PVL part can cause audio dropouts. I suspect a buffer overrun, but I have not confirmed the cause. The player reports output underruns when it runs out of audio. Those counters alone cannot establish an overrun.
+
+This is a practical limit observed in my tests, not a hard limit on MIDI tracks or the number of notes in the song. Performance can vary with the browser, CPU and arrangement. My next step is to profile PVL processing with three or more parts, optimize the SIMD128 code and evaluate how to distribute the work across workers without losing synchronization.
 
 ## Try the public tests
 
@@ -44,4 +50,28 @@ In the CSV, **mu** records whether the reference converted bank had a mapping, *
 * [Rights and contribution boundaries](NOTICE.md)
 
 For a bug report, include the browser and OS, build revision, mode, map, MIDI address, note, velocity and a minimal event sequence. Please leave commercial binaries, bank dumps and private captures out of issues and pull requests.
-# re-syxg100-2026
+
+## Demo recordings and MIDI files
+
+| Example | Video | MIDI |
+| --- | --- | --- |
+| Grand Reunion Player · two PVL instruments | [Watch or download MP4](./example/grplayer.mp4) | [GRPlayer.mid](./example/GRPlayer.mid) |
+| SG Mura · Japanese folk song | [Watch or download MP4](./example/sg_mura.mp4) | [SG_mura.MID](./example/SG_mura.MID) |
+
+## Web player and engine mixer
+
+The [example player](./example/web/index.html) has independent AWM2, SG and PVL sliders from 0 to 200 percent. Each Mute button preserves its slider setting. Reset mix restores all three engines to 100 percent. Higher levels can clip. The controls act before shared effects, so reverb can linger after muting.
+
+If you have the local demo with its generated assets, run this command from the repository root.
+
+```sh
+python example/web/serve.py --port 8080
+```
+
+Open [the local player](http://127.0.0.1:8080/), click **Choose MIDI**, select a file from the example folder and press **Play**. Leave prebuffering off to adjust the mix during playback. With prebuffering enabled, set levels before pressing Play.
+
+The public checkout excludes the compiled modules, bank parts and generated manifests. To build a playable copy with your own private inputs, follow [BUILD.md](BUILD.md) and serve the generated build/xg-analysis/web-next directory. The editable player sources live in [decompiled/SYXG2026/web](./decompiled/SYXG2026/web).
+
+## Future work
+
+I am considering experiments with DX and AN synthesis and additional AWM2 instruments such as AP. These are ideas for future research. Compatibility, data availability and redistribution rights still need investigation.

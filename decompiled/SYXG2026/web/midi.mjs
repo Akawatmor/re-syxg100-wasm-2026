@@ -53,7 +53,7 @@ class Voice {
 }
 export class MidiEngine {
   constructor(assets){
-    this.assets=assets;this.awm=new AWM2(assets.xg,assets.data);
+    this.levels={SG:1,PVL:1};this.previous=this.levels;this.assets=assets;this.awm=new AWM2(assets.xg,assets.data);
     this.sg=new WebAssembly.Instance(assets.sg).exports;
     const {a,p}=this.awm;
     this.buses=new Float32Array(a.memory.buffer,a.awm_buses(p),1024);
@@ -140,21 +140,30 @@ this.awm.send(b);
     else if((b[0]&240)!==128&&(b[0]&240)!==144&&this.sgHistory.length<4096)
       this.sgHistory.push({time:this.position+delta,b});
   }
+  setLevels({AWM2,SG,PVL},initial=false){
+    if(![AWM2,SG,PVL].every(x=>Number.isFinite(x)&&x>=0&&x<=2))return;
+    this.awm.a.awm_set_gain(this.awm.p,AWM2);
+    this.levels={SG,PVL};
+    if(initial)this.previous=this.levels;
+  }
   renderSg(){
     let pos=0;
     const until=end=>{
       const n=end-pos;if(!n)return;
       this.awm.check(this.sg.sg_audio(this.s,n));
-      this.mix(new Int16Array(this.sg.memory.buffer,this.sg.sg_output(this.s),8*n),2*n,1,pos,n);
+      this.mix(new Int16Array(this.sg.memory.buffer,this.sg.sg_output(this.s),8*n),2*n,1,pos,n,'SG');
       pos=end;
     };
     for(const item of this.sgEvents){until(item.delta);this.sendSg(item.b);}
     until(128);this.sgEvents.length=0;
   }
-  mix(src,stride,gain=1,offset=0,n=128){
+  mix(src,stride,gain=1,offset=0,n=128,part='PVL'){
+    const start=this.previous[part],end=this.levels[part];
+    if(start===0&&end===0)return;
     for(let plane=0;plane<4;plane++)for(let i=0;i<n;i++){
       const j=plane*stride+i*2,k=plane*256+i+offset;
-      this.buses[k]+=src[j]*3.5*gain;this.buses[k+128]+=src[j+1]*3.5*gain;
+      const level=gain*(start+(end-start)*((i+offset+1)/128));
+      this.buses[k]+=src[j]*3.5*level;this.buses[k+128]+=src[j+1]*3.5*level;
     }
   }
   block(){
@@ -175,9 +184,15 @@ this.awm.send(b);
     if(stats)stats.peakActivePvl=Math.max(stats.peakActivePvl||0,active);
     if(stats)stats.peakSoundingPvl=Math.max(stats.peakSoundingPvl||0,sounding);
     if(stats){stats.pvl+=performance.now()-t;stats.peakPvl=Math.max(stats.peakPvl||0,this.voices.size);t=performance.now();}
+    this.previous=this.levels;
     const out=this.awm.block();
     if(stats)stats.awm+=performance.now()-t;
     return out;
   }
   close(){this.clear();this.awm.close();}
 }
+
+
+
+
+

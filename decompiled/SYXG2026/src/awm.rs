@@ -6,6 +6,7 @@ const OUT:u32=0x20200000;
 const STACK:u32=0x20300000;
 #[derive(Default)]
 pub struct Engine {
+    awm_gain: Option<(f32,f32)>,
     mem: Vec<u8>,
     heap: u32, tick:u32,
     r: [u32; 8],
@@ -324,6 +325,20 @@ impl Engine {
     fn mix_external(&mut self){
         let src=OUT+0x12000;
         let dst=self.m4(0x20006c44);
+        // Scale only the internal dry and send buses before adding SG and PVL.
+        if let Some((start,end))=self.awm_gain {
+            if start!=1.0 || end!=1.0 {
+                for plane in 0..8 {
+                    for i in 0..128 {
+                        let at=dst+4*(128*plane+i);
+                        let gain=start+(end-start)*((i+1) as f32/128.0);
+                        let sample=f32::from_bits(self.m4(at));
+                        self.w4(at,(sample*gain).to_bits());
+                    }
+                }
+            }
+            self.awm_gain=Some((end,end));
+        }
         #[cfg(target_feature="simd128")]
         for offset in (0..8*128*4).step_by(16){
             let v=self.m16(src+offset);
@@ -412,3 +427,12 @@ pub extern "C" fn awm_output(e:&mut Engine)->*mut u8{e.mem[location(OUT+0x800)..
 
 #[no_mangle]
 pub extern "C" fn awm_buses(e:&mut Engine)->*mut u8{e.mem[location(OUT+0x12000)..].as_mut_ptr()}
+
+
+#[no_mangle]
+pub extern "C" fn awm_set_gain(e:&mut Engine, gain:f32){
+    if gain.is_finite(){
+        let target=gain.clamp(0.0,2.0);
+        e.awm_gain=Some((e.awm_gain.map_or(target,|v|v.1),target));
+    }
+}

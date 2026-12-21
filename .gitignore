@@ -15,7 +15,6 @@
 *.dll
 *.exe
 *.zip
-*.mid
 *.wav
 *.o
 .env*
@@ -26,3 +25,7 @@ decompiled/SG/portable/data/
 decompiled/SG/portable/src/control.rs
 decompiled/SYXG2026/src/generated.rs
 decompiled/SYXG2026/panel-regions*.json
+
+# Generated manifests for the local playable demo
+/example/web/awm.json
+/example/web/panel-voices.json
