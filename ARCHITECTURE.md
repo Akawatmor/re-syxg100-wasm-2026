@@ -5,7 +5,7 @@
 1. [smf.mjs](decompiled/SYXG2026/web/smf.mjs) reads format 0 and 1 tracks. It converts event times to source frames at 44,100 Hz and allows two seconds for the release tail.
 2. [midi.mjs](decompiled/SYXG2026/web/midi.mjs) interprets resets, map changes and part assignments. It coordinates AWM2, PVL and SG. The selected initial mode can change during playback.
 3. [load.mjs](decompiled/SYXG2026/web/load.mjs) schedules events at offsets within a 128-frame block. Its sequence reader keeps unused frames across differently sized reads.
-4. [render-worker.mjs](decompiled/SYXG2026/web/render-worker.mjs) renders ahead on one worker. Optional prebuffering allows up to 128 MiB of stereo Float32 PCM, excluding bank and engine memory.
+4. [render-worker.mjs](decompiled/SYXG2026/web/render-worker.mjs) renders ahead and can delegate PVL synthesis to a worker pool. Optional prebuffering allows up to 128 MiB of stereo Float32 PCM, excluding bank and engine memory.
 5. [output-worklet.js](decompiled/SYXG2026/web/output-worklet.js) feeds the audio device using the [Rust output stage](decompiled/SYXG2026/src/lib.rs). The rate converter handles output rates other than 44.1 kHz.
 
 ## DSP sources
@@ -34,3 +34,11 @@ These are observations from a private development machine, not guarantees for an
 | Mixed AWM2, PVL and SG | 3.15 s of audio, 0.778 s rendering, zero underruns | One short file |
 
 A separate comparison against the old XGL path used 175 mono probes at velocity 110, each 32,768 frames. Median absolute RMS level difference was 4.013 dB. Median sample-domain relative RMS error was 132.836 percent, a phase-sensitive measure. One hi-hat probe at key 42 was 21.48 dB louder. These are individual-note results. No full-song error bound or universal real-time guarantee follows from them. The private reference recordings and historical measurement harness are not part of this repository.
+
+## PVL scheduling
+
+The portable C renderer clears only the requested output frames per plane. The WASM version computes the five cascaded second-order sections on four lanes with downward rounding. The scalar path remains available in C. Monitor reads follow a 3,675-frame clock quantized to the 128-frame block boundary.
+
+The coordinator times 2,048-frame batches. With at least two PVL instances, three accumulated slow batches over 35 ms (a fast batch removes one) or a single batch over 90 ms trigger migration. The selection uses distinct candidate channels and hardware concurrency. More than four candidates on at least four logical processors select four PVL workers. Otherwise it selects two. It does not migrate back during the song.
+
+[pvl-pool.mjs](decompiled/SYXG2026/web/pvl-pool.mjs) copies the engine state and pending MIDI at a block boundary. Each [worker](decompiled/SYXG2026/web/pvl-worker.mjs) owns its voices and transfers four stereo int16 planes per part. The coordinator mixes in the original insertion order before the AWM effects stage. Two batches can be in flight. Coordinator read time excludes prefetched work and is not a full render-speed measurement. The live queue holds up to twelve batches plus the output ring and in-flight work.

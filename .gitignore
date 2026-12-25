@@ -29,3 +29,9 @@ decompiled/SYXG2026/panel-regions*.json
 # Generated manifests for the local playable demo
 /example/web/awm.json
 /example/web/panel-voices.json
+
+vl-art.json
+VLMonitor.EXE
+
+# Generated PLG loader
+plg-core.mjs

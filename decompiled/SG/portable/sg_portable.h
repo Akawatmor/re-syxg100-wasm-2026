@@ -14,6 +14,19 @@ uint32_t sg_midi(SgPlayer *player,uint32_t message);
 uint8_t *sg_message(SgPlayer *player); /* 65536 writable bytes, including F0/F7 */
 uint32_t sg_sysex(SgPlayer *player,size_t bytes);
 uint32_t sg_set_rate(SgPlayer *player,uint32_t hz);
+uint32_t sg_phoneme(const SgPlayer *player); /* selected SG sequence code, 0 when unavailable */
+typedef struct {
+    uint16_t tone[8], noise[8]; /* absolute peaks before lane gates, not Hz */
+    uint16_t gain_l, gain_r, selected_code;
+    uint16_t expression, modulation, bend14, volume; /* last MIDI values, bend center 8192 */
+    uint16_t length;
+    uint8_t sequence[128]; /* latest 5D 03 0p 00 payload, capped at 128 */
+    uint16_t part; /* raw PhoneSEQ part nibble */
+} SgMonitor;
+void sg_meter_enable(SgPlayer *player, uint32_t enabled); /* peaks off by default */
+/* Reads and clears peak accumulators only. Channel 0..15, NULL otherwise.
+   Copy before the next call. Sequence and oscillator data are engine-wide. */
+const SgMonitor *sg_monitor(SgPlayer *player, uint32_t channel);
 uint32_t sg_route_mask(SgPlayer *player);
 const uint8_t *sg_program_name(SgPlayer *player); /* reuses message buffer, NUL after 8 bytes */
 uint32_t sg_audio(SgPlayer *player,size_t frames); /* 1..2048 */

@@ -24,9 +24,81 @@ footer button{white-space:nowrap}#mix:disabled{opacity:.65}
 #picker{display:flex;align-items:center;cursor:pointer;background:#192832;border:1px solid #536674;border-radius:6px;padding:10px 14px}
 #picker:focus-within{outline:2px solid #a2edc2}#filename{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#afc1ca;flex:1}
 @media(max-width:460px){main{padding:0 12px}#mix{padding:8px}.strip{gap:4px;grid-template-columns:50px 1fr 44px 68px}}
+
+#voices:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;max-width:1180px;margin:18px auto;padding:0 20px}
+#voices article{background:linear-gradient(145deg,#17333f,#0c1d26);border:1px solid #395966;border-radius:12px;overflow:hidden}
+#voices article div{display:flex;align-items:center;gap:12px;padding:10px 12px;border-bottom:1px solid #385864}
+#voices b,#voices span{font:600 13px monospace;color:#9bf0c6}
+#voices span{margin-left:auto;color:#ffcf8c}
+#voices canvas{width:100%;display:block;max-height:200px;object-fit:contain}
+#voices .idle{opacity:.62}
+body:has(:is(#voices,#singer):not([hidden])) main{margin:1vh auto}
+@media(min-width:1050px){
+ body:has(:is(#voices,#singer):not([hidden])){display:grid;grid-template-columns:minmax(370px,32%) 1fr;align-items:start}
+ #voices:not([hidden]){width:100%;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 14px;gap:8px}
+ #voices canvas{height:min(16.5vh,186px)}
+ #voices article div{padding:6px 12px}
+ main{width:100%}
+}
+
+#singer{margin:18px auto;width:calc(100% - 28px);max-width:970px;background:linear-gradient(120deg,#142c39,#21263f);border:1px solid #456075;border-radius:16px;overflow:hidden}
+.sgTitle{display:flex;align-items:center;padding:14px 20px;gap:18px;border-bottom:1px solid #40536a}
+.sgTitle b,.sgRead small,.sgTitle strong{font:600 12px monospace;letter-spacing:.08em;color:#a5bdcf}
+.sgTitle b{color:#ffadbf}.sgTitle span{margin-left:auto;color:#9aefce}
+.sgBody{display:grid;grid-template-columns:1.12fr 1fr;align-items:center}
+.portrait svg{display:block;width:100%}.portrait{align-self:end}
+#sgHead{transform-origin:170px 244px;transition:transform .12s ease-out}
+#sgMouth{transition:transform .074s linear}
+.sgRead{padding:18px 22px 18px 0;min-width:0}
+.sgRead h2{margin:2px 0 14px;font-size:clamp(24px,3vw,44px);line-height:1.1}
+.sgPair,#sgVowels{display:flex;gap:8px;margin:10px 0}
+.sgPair div{flex:1}.sgPair b{display:block;font:600 22px monospace}
+#sgVowels i{flex:1;text-align:center;border-radius:8px;color:#9fb4ce;background:#162136;font:600 19px/2 monospace}
+#sgVowels i.lit{background:#ffacc0;color:#34203a}
+.sgRead canvas{width:100%;display:block;margin:14px 0 4px}.sgRead small{font-size:11px}
+@media(max-width:620px){.sgBody{grid-template-columns:1fr}.portrait{width:75%;margin:auto}.sgRead{padding:14px 20px}.sgTitle{gap:10px}}
+#stage{min-width:0}
+#singer small,.sgCtl,.sgBanks,#sgBytes{font:600 12px/1.5 monospace;letter-spacing:.035em}
+#singer small{color:#afc5d8}
+.sgCtl{margin:12px 0 8px}.sgCtl div,.sgBanks div{display:grid;align-items:center;gap:8px;grid-template-columns:122px 1fr 46px}
+.sgCtl label{padding:0;display:block}.sgCtl b{text-align:right}
+.sgCtl em,.sgBanks em{position:relative;display:block;height:6px;background:#101b2d;border-radius:3px}
+.sgCtl i,.sgBanks i{position:absolute;background:#7de7d2;bottom:0;width:100%;height:100%;border-radius:3px;transition:height 75ms linear}
+.sgCtl div:last-child i,.sgBanks div+div i{background:#ffacc0}
+#sgBytes{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;min-height:26px}
+#sgBytes b{border:1px solid #556585;padding:3px 8px;border-radius:5px}
+#sgBytes .match{background:#ffaec2;color:#291f34}
+.sgPanel,.sgStrip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;padding:14px 24px 7px;border-top:1px solid #40536a}
+.sgBanks div{grid-template-columns:46px repeat(8,1fr);height:48px;margin:3px 0}
+.sgBanks em{height:32px;margin-bottom:12px}.sgBanks u{display:block;text-decoration:none;text-align:center;position:absolute;top:31px;width:100%;color:#a4b7cb;font:10px monospace}
+#sgSpec,#sgHistory{display:block;width:100%;height:99px;margin:2px 0 4px}
+#sgHistory{width:calc(100% - 48px);margin:0 auto 14px;height:76px}
+.sgStrip{margin-top:8px;padding-top:10px}
+@media(max-width:720px){.sgPanel{grid-template-columns:1fr;gap:12px}.sgPanel,.sgStrip{padding-inline:14px}#singer small{font-size:10px}.sgTitle{flex-wrap:wrap}.sgPair b{font-size:17px}}
+#roms{margin-top:12px}#roms summary{cursor:pointer;color:#a2edc2}#roms label{margin-top:8px;font-size:14px;overflow-wrap:anywhere}#roms input{min-width:0;font-size:14px}
+#library{border:1px solid #42535c;border-radius:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0;min-width:0;background:#14232e;padding:14px}
+.bankPanel{display:grid;gap:9px;min-width:0;align-content:start}
+.bankPanel h3{margin:0;font-size:16px;color:#a2edc2}
+.bankPanel h3 small,.bankPanel small{display:block;font-weight:400;font-size:13px}
+.bankPanel label{font-size:13px;min-width:0;color:#bfd1dc;gap:3px}
+.bankPanel input,.bankPanel select{width:100%;min-width:0;padding:7px;color:#edf3ee;font-size:14px}
+.bankPanel .voice{font:14px/1.4 monospace;padding:4px}
+.voice option{padding:3px;white-space:pre}
+.bankActions{display:flex;gap:12px;align-items:center}
+.bankActions button{font-size:14px;padding:6px 14px}
+.bankActions label{display:flex;align-items:center;gap:6px}
+.bankActions input{width:auto;accent-color:#a2edc2}
+.bankPanel .selection{color:#a2edc2;min-height:40px}
+.bankPanel .live{color:#ffcf8c;overflow-wrap:anywhere}
+#library:disabled .bankActions{opacity:.65}
+@media(max-width:650px){#library{grid-template-columns:minmax(0,1fr)}.bankPanel+.bankPanel{border-top:1px solid #42535c;padding-top:14px}}
+.local{position:relative;display:block;cursor:pointer;padding:8px;border:1px solid #536674;border-radius:6px}
+.local input{position:absolute;inset:0;opacity:0;cursor:pointer;height:100%}
+.local:focus-within{outline:2px solid #a2edc2}.local strong{color:#a2edc2;margin-right:8px}
+#apPanel{margin:12px 0}#apPanel summary{cursor:pointer;color:#a2edc2}#apPanel label{font-size:14px;margin:8px 0;overflow-wrap:anywhere}
 </style>
 <main>
-<header><h1>SYXG2026</h1><small>AWM2 · PVL · SG</small></header>
+<header><h1>SYXG2026</h1><small>AWM2 · PVL · SG · AN · DX</small></header>
 <p>Choose a local MIDI file to play with WebAssembly SIMD128.</p>
 <label id="picker"><input type="file" accept=".mid,.midi" id="file"><strong>Choose MIDI</strong><span id="filename">No file selected</span></label>
 <section>
@@ -34,6 +106,19 @@ footer button{white-space:nowrap}#mix:disabled{opacity:.65}
 <label>Voice map<select id="map"><option value="native">Native</option><option value="basic">Basic</option></select></label>
 </section>
 <small>MIDI events can change the mode and voice map during playback.</small>
+<details id="roms" open><summary>PLG cards · Select local ROMs</summary>
+<small>Files stay in this tab. Only cards used by the song need a 1 MiB ROM.</small>
+<label>AN · IC3_XZ970A0_MBM29F800BA.bin<span class="local"><input id="anRom" type="file" accept=".bin"><strong>Choose AN ROM</strong> <span>No file selected</span></span></label>
+<label>DX · PLG150-DX.BIN<span class="local"><input id="dxRom" type="file" accept=".bin"><strong>Choose DX ROM</strong> <span>No file selected</span></span></label>
+</details>
+<details id="apPanel"><summary>PLG150-AP · Firmware replay</summary><small>Use the matching MIDI and .apreg part generated by ap-midi.mjs. The wave ROMs stay in this tab.</small><label><span class="local"><input id="apTrace" type="file" accept=".apreg"><strong>Choose AP part</strong> <span>No file selected</span></span></label><label><span class="local"><input id="ap09" type="file" accept=".ic09"><strong>Choose x575810.ic09</strong> <span>No file selected</span></span></label><label><span class="local"><input id="ap11" type="file" accept=".ic11"><strong>Choose x575910.ic11</strong> <span>No file selected</span></span></label><button type="button" id="clearAP">Clear AP part</button></details>
+<section id="boards">
+<label>PLG150-AN<select id="anPart"><option value="0">Auto · AN / XG</option></select></label>
+<label>PLG150-DX<select id="dxPart"><option value="0">Auto · DX / XG</option></select></label>
+</section>
+<small>Auto follows AN banks 36/84/100, DX banks 35/67/83/99 and XG Part Assign. Choose a channel to override its bank. <a style="color:#a2edc2" href="./plg-demo.mid" download>AN + DX demo MIDI</a></small>
+<fieldset id="library"><legend>AN &amp; DX voice banks</legend></fieldset>
+<small>Preview uses the selected local ROM. To keep a voice throughout a song, choose a channel above and check “Use on channel”. Addresses include alternate banks for the same sound.</small>
 <p><label style="display:flex;align-items:center"><input style="width:auto" type="checkbox" id="prebuffer">Prebuffer audio to reduce dropouts</label>
 <small>Buffer up to 128 MiB (about 6 minutes and 20 seconds). Disable for a faster start.</small></p>
 <fieldset id="mix"><legend>Engine mixer</legend>
@@ -43,16 +128,27 @@ footer button{white-space:nowrap}#mix:disabled{opacity:.65}
 <small id="notice"></small>
 <section><button id="play">Play</button><button id="stop" disabled>Stop</button></section>
 <progress id="progress" max="1" value="0"></progress>
-<output id="status">DSP 44.1 kHz</output>
+<small id="pvlMonitor">PVL · Idle</small><output id="status">DSP 44.1 kHz</output>
 </main>
+<div id="stage"><div id="singer" hidden aria-label="SG vocal monitor"></div><div id="voices" hidden aria-label="PVL instruments"></div></div>
 <script type="module">
 import {requireSimd} from './simd.mjs';
 import {openAudio} from './output.mjs';
 const el=id=>document.getElementById(id);
+import {createPanel} from './visualizer.mjs';
+import {createSinger} from './singer.mjs';
+const singer=createSinger(el('singer'));
+const visual=createPanel(el('voices'));
+import {bankBrowser,previewMidi} from './bank-browser.mjs';
 let current;
 el('file').onchange=()=>el('filename').textContent=el('file').files[0]?.name||'No file selected';
+const parts=[el('anPart'),el('dxPart')];
+for(const select of parts)for(let i=1;i<=16;i++)select.add(new Option('Channel '+i,i));
+for(const input of document.querySelectorAll('.local input'))input.onchange=()=>input.parentElement.lastElementChild.textContent=input.files[0]?.name||'No file selected';
+el('clearAP').onclick=()=>{const f=el('apTrace');f.value='';f.onchange()};
+const library=bankBrowser(v=>start(v));
 const gains={};
-const strips=['AWM2','SG','PVL'].map(name=>{
+const strips=['AWM2','SG','PVL','AN','DX','AP'].map(name=>{
  const row=document.createElement('div');row.className='strip';
  row.innerHTML=`<label for="${name}">${name}</label><input id="${name}" type="range" min="0" max="200" value="100"><span>100%</span><button aria-label="Mute ${name}" aria-pressed="false">Mute</button>`;
  el('strips').append(row);
@@ -77,17 +173,21 @@ function notice(){
 el('prebuffer').onchange=notice;notice();
 try{requireSimd();}catch(err){el('play').disabled=true;el('status').textContent=err.message;}
 async function stop(message){
- const run=current;if(!run)return;current=null;
- el('mix').disabled=false;el('prebuffer').disabled=false;
+ const run=current;if(!run)return;current=null;library.busy(false);library.monitor();visual(null);singer(null);el('pvlMonitor').textContent='PVL · Idle';
+ parts.forEach(s=>s.disabled=false);el('mix').disabled=false;el('prebuffer').disabled=false;
  if(run.node){run.node.port.onmessage=null;run.node.disconnect();}
  run.worker?.terminate();await run.ctx.close();
  el('play').disabled=false;el('stop').disabled=true;el('status').textContent=message;
 }
 el('stop').onclick=()=>stop('Stopped');
-el('play').onclick=async()=>{
- const file=el('file').files[0];
+el('play').onclick=()=>start();
+async function start(preview){
+ if(current)return;
+ const file=preview?previewMidi(preview):el('file').files[0];
  if(!file){el('status').textContent='Choose a MIDI file';return;}
- const run=current={ctx:openAudio()};
+ if(!preview&&parts[0].value!=='0'&&parts[0].value===parts[1].value){el('status').textContent='Choose separate MIDI channels for AN and DX';return;}
+ const run=current={ctx:openAudio(),cards:[]};
+ library.busy(true);parts.forEach(s=>s.disabled=true);
  el('mix').disabled=el('prebuffer').checked;el('prebuffer').disabled=true;
  el('play').disabled=true;el('stop').disabled=false;el('progress').value=0;
  try{
@@ -102,19 +202,22 @@ el('play').onclick=async()=>{
    let frames=1,preload=1,playing=false;
    worker.onmessage=({data})=>{
      if(current!==run)return;
-     if(data.error){stop(data.error);return;}
+     if(data.monitor){library.monitor(data.monitor.plg);visual(data.monitor);singer(data.monitor.sg);}
+     if(data.monitor)el('pvlMonitor').textContent='PVL · '+data.monitor.active+' active voices · '+data.monitor.workers+' dedicated workers';
+     if(data.cards){run.cards=data.cards;el('status').textContent='Starting '+data.cards.join(' + ')+' firmware…';}
+     if(data.error){if(data.error.includes('ROM'))el("roms").open=true;stop(data.error);return;}
      if(data.frames&&!data.done){frames=data.frames;preload=data.preload;}
      if(data.rendered&&!playing){
        el('progress').value=Math.min(1,data.rendered/preload);
        el('status').textContent='Buffering '+Math.min(100,Math.floor(data.rendered/preload*100))+'%';
      }
-     if(data.queued&&!playing){playing=true;el('status').textContent='DSP 44.1 kHz  →  '+run.ctx.sampleRate/1000+' kHz · AWM2 / SG / PVL';}
+     if(data.queued&&!playing){playing=true;el('status').textContent='DSP 44.1 kHz  →  '+run.ctx.sampleRate/1000+' kHz · '+['AWM2','SG','PVL',...run.cards].join(' / ');}
      if(data.queued)el('progress').value=data.queued/frames;
      if(data.done)stop('Finished · Buffer underruns '+data.underruns);
    };
    worker.onerror=e=>{if(current===run)stop(e.message);};
    node.onprocessorerror=()=>{if(current===run)stop('AudioWorklet stopped');};
-   worker.postMessage({gains,file:data,port:node.port,prebuffer:el('prebuffer').checked,mode:el('mode').value,map:el('map').value},[data,node.port]);
+   worker.postMessage({gains,ap:preview?null:{trace:el('apTrace').files[0],ic09:el('ap09').files[0],ic11:el('ap11').files[0]},roms:{AN:el('anRom').files[0],DX:el('dxRom').files[0]},parts:preview?{}:{AN:+parts[0].value,DX:+parts[1].value,voices:library.choices()},file:data,port:node.port,prebuffer:el('prebuffer').checked,mode:preview?'auto':el('mode').value,map:preview?'native':el('map').value},[data,node.port]);
    node.connect(run.ctx.destination);
  }catch(err){if(current===run)stop(err.message);}
 };

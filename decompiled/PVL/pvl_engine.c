@@ -361,7 +361,7 @@ int pvl_prepare(PvlEngine *e)
 int pvl_audio(PvlEngine *e,int16_t *output,uint32_t frames)
 {
     if (!output || !frames || frames>2048 || !enter(e)) return 0;
-    memset(output,0,32768);
+    for (unsigned i=0;i<4;i++) memset(output+4096*i,0,frames*2*sizeof(*output));
     for (unsigned offset=0;offset<frames && !e->fault;offset+=256) {
         uint32_t n=frames-offset;
         PvlDescriptor32 desc={0,n>256?256:n,0,0,0};

@@ -6,11 +6,13 @@ This is an independent, experimental project. Yamaha has no affiliation with it.
 
 **Source and demo recordings.** You can run the public tests immediately. Building a playable synthesizer also requires specific private captures, converted sound data and generated code. A clean checkout cannot play MIDI on its own. See [Build and inputs](BUILD.md) before installing toolchains.
 
-## Current PVL playback limitation
+## Real-time PVL playback
 
-**For real-time playback, I recommend using at most two simultaneous PVL instrument parts.** On my setup, adding a third PVL part can cause audio dropouts. I suspect a buffer overrun, but I have not confirmed the cause. The player reports output underruns when it runs out of audio. Those counters alone cannot establish an overrun.
+The player starts on one rendering worker. If PVL processing puts playback at risk, it moves running instruments to two or four dedicated workers. Eight independent channels can run as 4 + 4 or 2 + 2 + 2 + 2. The coordinator retains AWM2, SG and shared effects. The PVL monitor samples activity 12 times per second of source audio.
 
-This is a practical limit observed in my tests, not a hard limit on MIDI tracks or the number of notes in the song. Performance can vary with the browser, CPU and arrangement. My next step is to profile PVL processing with three or more parts, optimize the SIMD128 code and evaluate how to distribute the work across workers without losing synchronization.
+The previous player ran out of audio on PRckStar.MID. On the development machine, Chrome completed that song and synthetic four- and eight-channel tests with zero underruns using the adaptive player. These are measurements on one machine. Buffering adds some delay to live mixer changes.
+
+One routing limitation remains. PRckStar.MID assigns eight PVL slots to five distinct MIDI channels. The player still groups assignments by channel, so that song exercises five instances. The eight-channel stress test uses eight distinct channels. Matching the original driver's allocation of multiple slots on a single channel needs further investigation.
 
 ## Try the public tests
 
@@ -72,6 +74,22 @@ Open [the local player](http://127.0.0.1:8080/), click **Choose MIDI**, select a
 
 The public checkout excludes the compiled modules, bank parts and generated manifests. To build a playable copy with your own private inputs, follow [BUILD.md](BUILD.md) and serve the generated build/xg-analysis/web-next directory. The editable player sources live in [decompiled/SYXG2026/web](./decompiled/SYXG2026/web).
 
+## Experimental Work
+
+Partial functionality of the DX and AP engine is kinda working but the insertion effect still not working really wel as demo midi come with the card still sound not right.
+
+PVL worker is automatically assign but if the machine have hight cpu usage or the cpu is not powerful enough, the sound will be stutter.
+
 ## Future work
 
-I am considering experiments with DX and AN synthesis and additional AWM2 instruments such as AP. These are ideas for future research. Compatibility, data availability and redistribution rights still need investigation.
+I am considering experiments with additional AWM2 instruments such as AP. These are ideas for future research. Compatibility, data availability and redistribution rights still need investigation.
+
+## PVL instrument visualizer
+
+Play [the eight-instrument demo](example/visual8.mid) to see the instrument cards, finger positions, excitation details and individual waveforms. The source-only player draws schematics. Local builds can read an optional artwork pack extracted from Yamaha VLMonitor. See [VLMonitor implementation and setup](decompiled/SYXG2026/VLMONITOR.md) for the resource layout, verification steps and limitations.
+
+## SG Formant Singing monitor
+
+Open a local copy of SG_mura.MID and listen from 15.7 seconds. The illustrated singer follows the selected phone and the SG signal. Compare Yamaha PhoneSEQ data with MIDI expression, pitch bend, tone and noise peaks, and the live audio spectrum. The preset and phone code come from the engine. Mouth poses and vowel labels are estimates.
+
+See the [monitor guide, C interface and Yamaha references](decompiled/SYXG2026/SGMONITOR.md) for timing, measurement details and limitations.

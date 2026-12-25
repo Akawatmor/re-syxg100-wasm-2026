@@ -993,6 +993,24 @@ static float step_body_delay(PvlRender *pvl, uint8_t *state, unsigned lane,
     return output;
 }
 
+#ifdef __wasm_simd128__
+/* FastTwoSum reconstructs the residual for each finite binary32 sum.
+   Correct upward rounding by one ULP, including cancellation to -0. */
+static inline v128_t filter_add(v128_t a,v128_t b)
+{
+    v128_t z=wasm_f32x4_add(a,b),zero=wasm_i32x4_splat(0);
+    v128_t bigger=wasm_f32x4_gt(wasm_f32x4_abs(a),wasm_f32x4_abs(b));
+    v128_t hi=wasm_v128_bitselect(a,b,bigger),lo=wasm_v128_bitselect(b,a,bigger);
+    v128_t over=wasm_f32x4_gt(wasm_f32x4_sub(z,hi),lo);
+    v128_t step=wasm_v128_or(wasm_i32x4_shr(z,31),wasm_i32x4_splat(1));
+    v128_t sign=wasm_i32x4_splat(INT32_MIN);
+    v128_t cancel=wasm_v128_and(wasm_f32x4_eq(z,zero),wasm_v128_or(a,b));
+    z=wasm_i32x4_sub(z,wasm_v128_and(step,over));
+    v128_t tiny=wasm_i32x4_eq(wasm_v128_and(z,wasm_i32x4_splat(0x7f800000)),zero);
+    return wasm_v128_bitselect(wasm_v128_and(wasm_v128_or(z,cancel),sign),z,tiny);
+}
+#endif
+
 void pvl_body_step(PvlRender *pvl, uint8_t *state, const float input[2][4],
                    float output[4]) /* +0x1aac58 */
 {
@@ -1000,6 +1018,31 @@ void pvl_body_step(PvlRender *pvl, uint8_t *state, const float input[2][4],
     memcpy(&delay_modes, state + 0x16f0, sizeof(delay_modes));
     const uint32_t index = read_word(pvl, 0x16d7bc) & 0x3ff;
     write_word(pvl, 0x16d7c0, index);
+#ifdef __wasm_simd128__
+    /* Independent lanes share a coefficient layout. Keep section order and
+       both histories identical to the portable C recurrence below. */
+    v128_t x=wasm_v128_load(input[1]);
+    v128_t x1=wasm_v128_load(state+0x4a900),x2=wasm_v128_load(state+0x4a960);
+    wasm_v128_store(state+0x4a900,x);
+    wasm_v128_store(state+0x4a960,x1);
+    for(unsigned section=0;section<5;++section){
+        uint8_t *h=state+0x4a910+16*section,*c=state+0x1500+80*section;
+        v128_t y1=wasm_v128_load(h),y2=wasm_v128_load(h+0x60);
+        v128_t y=pvl_mul4(x,wasm_v128_load(c));
+        y=filter_add(y,pvl_mul4(x1,wasm_v128_load(c+16)));
+        y=filter_add(y,pvl_mul4(x2,wasm_v128_load(c+32)));
+        y=filter_add(y,pvl_mul4(y1,wasm_v128_load(c+48)));
+        y=filter_add(y,pvl_mul4(y2,wasm_v128_load(c+64)));
+        x=pvl_mul4(y,wasm_v128_load(pvl->image+0x95ab0));
+        v128_t upper4=wasm_v128_load(pvl->image+0x95a50),lower4=wasm_v128_load(pvl->image+0x95a40);
+        x=wasm_v128_bitselect(x,upper4,wasm_f32x4_lt(x,upper4));
+        x=wasm_v128_bitselect(x,lower4,wasm_f32x4_gt(x,lower4));
+        wasm_v128_store(h,x);wasm_v128_store(h+0x60,y1);
+        x1=y1;x2=y2;
+    }
+    float cascade[4];
+    wasm_v128_store(cascade,x);
+#endif
     for (unsigned lane = 0; lane < 4; ++lane) {
         const float lower = read_lane(pvl->image, 0x95a40, lane);
         const float upper = read_lane(pvl->image, 0x95a50, lane);
@@ -1007,6 +1050,9 @@ void pvl_body_step(PvlRender *pvl, uint8_t *state, const float input[2][4],
         write_lane(pvl->image, 0x95690, lane, input[0][lane]);
 
         /* Five cascaded second-order sections, with per-section clipping. */
+#ifdef __wasm_simd128__
+        float sample=cascade[lane];
+#else
         float sample = input[1][lane];
         float input_previous = read_lane(state, 0x4a900, lane);
         float input_older = read_lane(state, 0x4a960, lane);
@@ -1030,6 +1076,7 @@ void pvl_body_step(PvlRender *pvl, uint8_t *state, const float input[2][4],
             input_older = previous2;
         }
 
+#endif
         sample = limit_lane(dsp_mul(sample, filter_scale), lower, upper);
         sample = dsp_add(dsp_mul(sample, read_lane(state, 0xf50, lane)), dsp_mul(input[0][lane], read_lane(state, 0xb20, lane)));
         sample = limit_lane(dsp_mul(sample, read_lane(pvl->image, 0x95aa0, lane)), lower, upper);

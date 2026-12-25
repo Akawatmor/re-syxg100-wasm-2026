@@ -10,6 +10,18 @@ fn set(x: &mut u64, i: usize, v: u16) {
     *x = (*x & !(65535u64 << (16 * i))) | ((v as u64) << (16 * i));
 }
 impl Engine {
+    // Kernel results before the per-lane gates and final mixer. The two
+    // banks start nine 0xac-byte records apart (dispatch at 0x14500a).
+    #[inline]
+    fn meter(&mut self, first: u32, kind: usize) {
+        if !self.monitor { return; }
+        let index = first.wrapping_sub(self.m4(B + 0x1210c8) + 0x18) / 0xac;
+        let base = kind + match index { 0 => 0, 4 => 4, 9 => 0, 13 => 4, _ => return };
+        for i in 0..4 {
+            let sample = self.m2(B + 0x121454 + 2 * i as u32) as i16;
+            self.peaks[base + i] = self.peaks[base + i].max(sample.unsigned_abs());
+        }
+    }
     fn group(&self, lane: u32) -> u32 {
         let state = self.m4(B + 0x1210c8);
         let index = (lane - state - 0x18) / 0xac;
@@ -58,6 +70,7 @@ impl Engine {
         let env=i16x8_add_sat(load(self,B+0x12166c),load(self,B+0x121664));
         self.w8(B+0x121454,u64x2_extract_lane::<0>(output));
         self.w8(B+0x12166c,u64x2_extract_lane::<0>(env));
+        self.meter(first, 0);
     }
     #[cfg(not(target_feature="simd128"))]
     pub(super) fn sg_145488(&mut self) {
@@ -103,6 +116,7 @@ impl Engine {
                     as u32,
             );
         }
+        self.meter(first, 0);
     }
     pub(super) fn sg_145993(&mut self) {
         self.pop();
@@ -162,5 +176,6 @@ impl Engine {
                     as u32,
             );
         }
+        self.meter(first, 8);
     }
 }

@@ -54,3 +54,20 @@ Build.ps1 runs prepare.py, which regenerates PVL control and frame code, SG cont
 ## Optional panel research
 
 The offline tracer requires a separate, historical web/xgl.wasm under build/xg-analysis plus xgl/lookup.bin, xgl/init.raw and addresses.json there. Run **node decompiled/SYXG2026/trace-panel-regions.mjs**. Review the resulting build/xg-analysis/panel-regions.json before placing it in decompiled/SYXG2026. Run **python decompiled/SYXG2026/extract-panel-waves.py** to construct the AWP1 sample file. The private build accepts only the reference pair. These tools are unnecessary if that pair is available.
+
+## PVL regression checks
+
+After a private build, run from the root with Node 22, Chrome and Playwright installed.
+
+```sh
+python decompiled/SYXG2026/make-pvl-test.py
+node decompiled/SYXG2026/test-pvl-browser.cjs build/xg-analysis/pvl4.mid build/xg-analysis/pvl8.mid
+node decompiled/SYXG2026/test-pvl-pool.mjs build/xg-analysis/pvl8.mid 2
+node decompiled/SYXG2026/test-pvl-pool.mjs build/xg-analysis/pvl8.mid 4
+```
+
+The pool test arguments are the MIDI path, worker count, optional duration in seconds, migration batch and optional baseline PVL WASM path. Without a baseline it compares serial and parallel renders of the same build. The browser harness also accepts a local PRckStar.MID path. Keep the reference song and baseline module private.
+
+## Optional AN and DX cards
+
+Build [PLG WebAssembly](decompiled/PLG/README.md) before running the private packer to include AN and DX. Select local ROMs in the player. Keep ROMs outside the web root.

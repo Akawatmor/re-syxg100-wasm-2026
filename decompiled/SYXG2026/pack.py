@@ -53,3 +53,4 @@ raw.unlink()
 for path in assets.glob('awm-*.dat'):
  if path.name not in {p['file'] for p in parts}:path.unlink()
 assert all(p.stat().st_size<=20_000_000 for p in assets.iterdir() if p.is_file())
+shutil.copyfile(here/'web/plg-demo.mid',assets/'plg-demo.mid')

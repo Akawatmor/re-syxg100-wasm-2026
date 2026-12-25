@@ -2,7 +2,7 @@ import {requireSimd} from './simd.mjs';
 
 // Pull interleaved stereo float32 blocks from a dedicated rendering worker.
 // This interface is also usable from another Worker without an AudioContext.
-export function createMidiStream(file,{mode='auto',map='native',signal}={}){
+export function createMidiStream(file,{mode='auto',map='native',parts={},roms={},signal}={}){
   requireSimd();
   const count=1;
   if(!(file instanceof ArrayBuffer))throw TypeError('Expected a MIDI ArrayBuffer');
@@ -23,6 +23,7 @@ export function createMidiStream(file,{mode='auto',map='native',signal}={}){
   signal?.addEventListener('abort',abort,{once:true});
   worker.onerror=e=>close(Error(e.message));
   worker.onmessage=({data})=>{
+    if(data.workers)info.workers=data.workers;
     if(data.error)close(Error(data.error));
     else if(data.frames)info.frames=data.frames;
   };
@@ -31,7 +32,7 @@ export function createMidiStream(file,{mode='auto',map='native',signal}={}){
     if(data.end){close();return;}
     pending.resolve(data.pcm);pending=null;
   };
-  worker.postMessage({file,workers:count,mode,map,port:port2,prebuffer:false},[port2]);
+  worker.postMessage({file,workers:count,mode,map,parts,roms,port:port2,prebuffer:false},[port2]);
   return {
     info,close:()=>close(),
     async read(){
