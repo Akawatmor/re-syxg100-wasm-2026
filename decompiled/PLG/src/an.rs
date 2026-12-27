@@ -366,6 +366,40 @@ impl An {
         let patches = presets(rom)?;
         Ok(Self::new(patches))
     }
+    /// Offline conversion only. Keep the resulting factory data private.
+    pub fn export_bank(rom: Vec<u8>) -> Result<Vec<u8>, String> {
+        let lib = presets(rom)?;
+        let mut bytes = b"AN01".to_vec();
+        for patch in lib.patches {
+            bytes.extend_from_slice(patch.name.as_bytes());
+            bytes.extend_from_slice(&patch.scene);
+        }
+        bytes.extend(lib.user);
+        bytes.extend(lib.xg.into_iter().flatten());
+        Ok(bytes)
+    }
+    pub fn from_bank(bytes: &[u8]) -> Result<Self, String> {
+        const END: usize = 4 + 256 * 78;
+        if bytes.len() != END + 128 + 355 * 4 || !bytes.starts_with(b"AN01") {
+            return Err("Invalid AN bank header or size".into());
+        }
+        let mut lib = Library::default();
+        for row in bytes[4..END].chunks_exact(78) {
+            let scene: Scene = row[10..].try_into().unwrap();
+            if scene[0] > 2 || !(1..=3).contains(&scene[5]) || scene[23] > 6 {
+                return Err("Invalid AN scene".into());
+            }
+            lib.patches.push(Preset {
+                name: String::from_utf8_lossy(&row[..10]).into_owned(),
+                scene,
+            });
+        }
+        lib.user.extend_from_slice(&bytes[END..END + 128]);
+        for row in bytes[END + 128..].chunks_exact(4) {
+            lib.xg.push(row.try_into().unwrap());
+        }
+        Ok(Self::new(lib))
+    }
     fn new(patches: Library) -> Self {
         Self {
             scene: patches.patches[0].scene,

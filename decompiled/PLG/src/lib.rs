@@ -10,5 +10,8 @@ pub trait Board {
 
 #[cfg(feature = "firmware")]
 mod firmware;
-#[cfg(all(target_os = "emscripten", feature = "firmware"))]
+#[cfg(target_os = "emscripten")]
 mod web;
+
+#[cfg(all(target_os = "emscripten", not(feature = "firmware")))]
+mod registers;

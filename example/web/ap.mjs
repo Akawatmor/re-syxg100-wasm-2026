@@ -75,6 +75,7 @@ export async function openAp(files,midi,frames,events=[]){
  let frame=0;
  return {ch,close(){for(const c of chips)c.close()},render(e){
   stereo.fill(0);for(const c of chips)c.run(128,stereo);
+  const dest=e.generators?.bus("AP")??e.buses;
   const start=e.previous.AP,end=e.levels.AP;
   let peak=0;
   for(let i=0;i<128;i++){
@@ -83,7 +84,7 @@ export async function openAp(files,midi,frames,events=[]){
    for(let k=0;k<2;k++){
     // Preserve the two-chip sum until after part gain and host effects.
     const x=stereo[2*i+k];
-    for(let bus=0;bus<4;bus++)e.buses[256*bus+128*k+i]+=x*gain*levels[bus];
+    for(let bus=0;bus<4;bus++)dest[256*bus+128*k+i]+=x*gain*levels[bus];
     peak=Math.max(peak,Math.abs(x));
    }
   }

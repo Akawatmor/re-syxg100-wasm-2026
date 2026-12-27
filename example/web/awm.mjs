@@ -1,8 +1,10 @@
+import {PeakLimiter} from './limiter.mjs';
+import {MuRouter} from './mu-router.mjs';
 const romSize=0x5700000, heapSize=0x144bf0, baseSize=romSize+heapSize;
 export const validBankSize=size=>Number.isInteger(size)&&size>=baseSize&&size<=baseSize+0x4000000;
 
 export class AWM2 {
-  constructor(module, data) {
+  constructor(module, data, isolate=false) {
     if(!validBankSize(data.byteLength))throw Error('Wrong AWM2 data length');
     this.a=new WebAssembly.Instance(module).exports;
     this.p=this.a.awm_create();
@@ -20,6 +22,9 @@ export class AWM2 {
     if(overlaySize){
       new Uint8Array(a.memory.buffer,bankStart+romSize,overlaySize).set(snapshot.subarray(baseSize));
     }
+    if(!isolate)this.master=new PeakLimiter();
+    if(!isolate)this.mu=new MuRouter(()=>new AWM2(module,data,true),
+      new Float32Array(a.memory.buffer,a.awm_part_buses(p),1024));
     this.bank=new DataView(a.memory.buffer,a.awm_data(p),0x57000);
     this.message=new Uint8Array(a.memory.buffer,a.awm_message(p),65536);
     this.output=new Float32Array(a.memory.buffer,a.awm_output(p),256);
@@ -27,6 +32,9 @@ export class AWM2 {
   check(code){if(code)throw Error('AWM2 fault 0x'+code.toString(16));}
   send(b){
     if(!this.p)throw Error('Closed engine');
+    const route=this.mu?.route(b);
+    if(route===true)return;
+    if(route)b=route;
     if(b[0]===240){
       if(b.length>65536||b[b.length-1]!==247)throw Error('Invalid SysEx');
       if(b.length===9&&b[1]===67&&(b[2]&240)===16&&b[3]===73&&!b[4]&&!b[5]&&b[6]===18&&b[7]<=1){
@@ -43,7 +51,15 @@ export class AWM2 {
   }
   block(){
     if(!this.p)throw Error('Closed engine');
-    this.check(this.a.awm_audio(this.p));return this.output;
+    this.mu?.mix();
+    this.check(this.a.awm_audio(this.p));
+    this.mu?.fx.process(16,this.output);
+    this.master?.process(this.output);
+    return this.output;
   }
-  close(){if(this.p)this.a.awm_free(this.p);this.p=0;}
+  setGain(value){
+    this.a.awm_set_gain(this.p,value);
+    if(this.mu)this.mu.gain=value;
+  }
+  close(){this.mu?.close();if(this.p)this.a.awm_free(this.p);this.p=0;}
 }

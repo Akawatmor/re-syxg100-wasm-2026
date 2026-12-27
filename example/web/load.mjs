@@ -11,7 +11,7 @@ export async function loadSynth(root=new URL('./',import.meta.url)){
   const bytes=async file=>(await get(file)).arrayBuffer();
   const wasm=async file=>WebAssembly.compile(await bytes(file));
   const [xg,sg,pvl,data,init,bank,config]=await Promise.all([
-    wasm('syxg2026.wasm'),wasm('sg.wasm'),wasm('pvl.wasm'),
+    wasm('syxg2026.wasm?v=limit1'),wasm('sg.wasm'),wasm('pvl.wasm'),
     loadBank(get),bytes('init.dat'),bytes('factory.pvl'),get('resets.json').then(r=>r.json())
   ]);
   return new MidiEngine({xg,sg,pvl,data,init,bank,config});
@@ -45,6 +45,10 @@ export function sequenceReader(engine,events,frames){
     for(let i=0;i<n;){
       if(offset===128){
         while(next<events.length&&events[next].frame<pos+128){const e=events[next++];engine.send(e.bytes,Math.max(0,e.frame-pos));}
+        // Bound dry voice lookahead to this synchronous read. No queued
+        // samples survive a mixer change, pool promotion or odd-size read.
+        if(!engine.pool&&engine.awm?.mu?.voiceCount>1&&engine.awm.mu.pool.core)
+          engine.awm.mu.plan(events,next,pos,Math.min(16,Math.ceil((n-i)/128)));
         block=engine.block();offset=0;
       }
       const size=Math.min(n-i,128-offset);

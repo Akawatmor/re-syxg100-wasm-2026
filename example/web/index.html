@@ -46,9 +46,6 @@ body:has(:is(#voices,#singer):not([hidden])) main{margin:1vh auto}
 .sgTitle b,.sgRead small,.sgTitle strong{font:600 12px monospace;letter-spacing:.08em;color:#a5bdcf}
 .sgTitle b{color:#ffadbf}.sgTitle span{margin-left:auto;color:#9aefce}
 .sgBody{display:grid;grid-template-columns:1.12fr 1fr;align-items:center}
-.portrait svg{display:block;width:100%}.portrait{align-self:end}
-#sgHead{transform-origin:170px 244px;transition:transform .12s ease-out}
-#sgMouth{transition:transform .074s linear}
 .sgRead{padding:18px 22px 18px 0;min-width:0}
 .sgRead h2{margin:2px 0 14px;font-size:clamp(24px,3vw,44px);line-height:1.1}
 .sgPair,#sgVowels{display:flex;gap:8px;margin:10px 0}
@@ -56,7 +53,7 @@ body:has(:is(#voices,#singer):not([hidden])) main{margin:1vh auto}
 #sgVowels i{flex:1;text-align:center;border-radius:8px;color:#9fb4ce;background:#162136;font:600 19px/2 monospace}
 #sgVowels i.lit{background:#ffacc0;color:#34203a}
 .sgRead canvas{width:100%;display:block;margin:14px 0 4px}.sgRead small{font-size:11px}
-@media(max-width:620px){.sgBody{grid-template-columns:1fr}.portrait{width:75%;margin:auto}.sgRead{padding:14px 20px}.sgTitle{gap:10px}}
+@media(max-width:620px){.sgBody{grid-template-columns:1fr}.sgRead{padding:14px 20px}.sgTitle{gap:10px}}
 #stage{min-width:0}
 #singer small,.sgCtl,.sgBanks,#sgBytes{font:600 12px/1.5 monospace;letter-spacing:.035em}
 #singer small{color:#afc5d8}
@@ -96,9 +93,72 @@ body:has(:is(#voices,#singer):not([hidden])) main{margin:1vh auto}
 .local input{position:absolute;inset:0;opacity:0;cursor:pointer;height:100%}
 .local:focus-within{outline:2px solid #a2edc2}.local strong{color:#a2edc2;margin-right:8px}
 #apPanel{margin:12px 0}#apPanel summary{cursor:pointer;color:#a2edc2}#apPanel label{font-size:14px;margin:8px 0;overflow-wrap:anywhere}
+#fxMap{margin:16px 0;border:1px solid #425b68;border-radius:12px;background:#14232e;padding:12px;container-type:inline-size}
+#fxMap summary{color:#a2edc2;font-weight:650;cursor:pointer}
+#fxMap summary small{float:right;font-weight:400}
+.fxKeys{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:12px 0}
+#fxMap button{position:relative;font:600 11px/1.6 system-ui;padding:7px 2px;color:#99b0bc;background:#10202b;border:1px solid #344d5b}
+#fxMap button.used{color:#ecf5ff;border-color:#578498}
+#fxMap button[aria-pressed=true]{color:#112c25;background:#a2edc2;border-color:#a2edc2}
+#fxMap button.hit:after{content:'';position:absolute;right:2px;top:2px;width:6px;height:6px;background:#58fda6;border:1px solid #13604c;border-radius:50%}
+.fxPath{font-size:13px;color:#bcd0da;overflow-wrap:anywhere}
+.fxTitle{color:#fff;font-size:15px;display:block}
+.fxPath small{font-size:12px;display:block}
+.fxLine{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.fxLine span{border-radius:5px;background:#23404d;padding:4px 8px;color:#c5edff}
+.fxLine span+span:before{content:'→ ';color:#a2edc2}
+.fxBranches{border-inline:2px solid #568596;margin:0 6px;display:grid;gap:4px}
+.fxRow{display:grid;grid-template-columns:24% 1fr 70px;align-items:center;gap:6px;background:#1c3442;padding:6px 9px;color:#ecf5ff}
+.fxRow b{color:#99e5d5;font-weight:550}
+.fxRow.off{opacity:.58}
+.fxValue{font:12px monospace;text-align:right;padding:4px 0;background:linear-gradient(to right,#8ee9c1 var(--level),#45616d var(--level)) bottom/100% 2px no-repeat}
+.fxOut{padding:9px 0;color:#a2edc2;font-weight:600}
+.fxNotes{padding-top:8px}
+@container (max-width:550px){.fxKeys{grid-template-columns:repeat(4,1fr)}.fxRow{grid-template-columns:1fr 72px}.fxRow span{grid-column:1}.fxValue{grid-column:2;grid-row:1/3}}
+#fxJump{padding:8px 14px;color:#a2edc2;border-color:#558872}
+#fxMap{scroll-margin-top:12px;min-width:0}
+.fxToolbar{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:10px 0}
+.fxToolbar label{display:flex;align-items:center;flex:none;cursor:pointer}
+.fxToolbar input{width:auto;accent-color:#a2edc2}
+.fxGraph{overflow-x:auto;background:#0e1b25;border-radius:9px;scrollbar-color:#507b88 #10202b}
+.fxHint{font-size:12px;display:block;margin:5px 0 14px}
+.fxPath{border-top:1px solid #38505c;padding-top:10px}
+#fxMap:has(.fxGraph:empty) :is(.fxHint,.fxToolbar){display:none}
+@media(max-width:480px){#fxJump{font-size:13px}section:has(#play){gap:8px}#play,#stop{padding:8px 14px}}
+#stage{min-width:0;max-width:100%;padding:0 12px}
+#singer{width:100%;max-width:440px;margin:12px auto;border-radius:10px}
+.sgPanel,.sgBody{grid-template-columns:1fr;gap:8px}
+.sgRead,.sgTitle,.sgPanel,.sgStrip{padding:8px 12px}
+.sgTitle{flex-wrap:wrap;gap:8px}.sgRead h2{font-size:21px;margin:0}
+#sgSpec,#sgHistory{height:60px}.sgPair b{font-size:17px}
+#boardParts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;margin-top:16px}
+.boardPart{padding:12px;background:#14232e;border:1px solid #405968;border-top:3px solid var(--tone);border-radius:10px;min-width:0}
+.DX{--tone:#e4b2ff}.AN{--tone:#ffc580}
+.boardHead{display:flex;gap:10px;align-items:center}.boardHead b{color:var(--tone);font-size:18px}
+.boardPart select,.boardPart button{font-size:13px;padding:5px 10px}
+.boardPart button:first-of-type{background:#243947;color:var(--tone)}
+.boardPart button[aria-pressed=true]{background:var(--tone);color:#10202b}
+.boardHead button{margin-left:auto}.boardPart small{display:block;color:#b5cedd;margin:5px 0}
+.boardPart fieldset{min-width:0;padding:0;border:0;margin:0}
+.boardPart fieldset:disabled{opacity:.55}
+.boardPart label{display:grid;grid-template-columns:54px minmax(0,1fr) 53px;align-items:center;font-size:13px;margin:4px 0}
+.boardPart span{text-align:right}.boardPart input{accent-color:var(--tone);padding:0;margin:0}
+#fxMap button[data-source=DX],#fxMap button[data-source=AN]{border-color:var(--board);color:var(--board)}
+#fxMap button[data-source=DX]{--board:#e4b2ff}#fxMap button[data-source=AN]{--board:#ffc580}
+#fxMap button[data-source]:is([data-source=DX],[data-source=AN])[aria-pressed=true]{background:var(--board);color:#10202b}
+@media(min-width:1000px){
+ body,body:has(:is(#voices,#singer):not([hidden])){display:grid;grid-template-columns:clamp(400px,32vw,490px) minmax(0,1fr);align-items:start;max-width:2050px;margin:auto}
+ main{width:100%;min-width:0;padding:0 14px;margin:1vh auto}
+ #stage{position:sticky;top:0;max-height:100vh;overflow:auto;padding:0 18px 16px 4px}
+ #library{gap:9px;padding:8px;grid-template-columns:1fr}
+ .bankActions{flex-wrap:wrap}
+ .bankPanel+.bankPanel{border-top:1px solid #42535c;padding-top:12px}
+ #singer small{font-size:10px}
+}
+@media(max-width:999px){#stage{max-width:900px;margin:auto}}
 </style>
 <main>
-<header><h1>SYXG2026</h1><small>AWM2 · PVL · SG · AN · DX</small></header>
+<header><h1>SYXG2026</h1><small>AWM2 · PVL · SG · AN · DX · eVocaloid</small></header>
 <p>Choose a local MIDI file to play with WebAssembly SIMD128.</p>
 <label id="picker"><input type="file" accept=".mid,.midi" id="file"><strong>Choose MIDI</strong><span id="filename">No file selected</span></label>
 <section>
@@ -106,9 +166,14 @@ body:has(:is(#voices,#singer):not([hidden])) main{margin:1vh auto}
 <label>Voice map<select id="map"><option value="native">Native</option><option value="basic">Basic</option></select></label>
 </section>
 <small>MIDI events can change the mode and voice map during playback.</small>
-<details id="roms" open><summary>PLG cards · Select local ROMs</summary>
-<small>Files stay in this tab. Only cards used by the song need a 1 MiB ROM.</small>
-<label>AN · IC3_XZ970A0_MBM29F800BA.bin<span class="local"><input id="anRom" type="file" accept=".bin"><strong>Choose AN ROM</strong> <span>No file selected</span></span></label>
+<section id="vocalPanel" style="align-items:center;border-top:1px solid #334854">
+<label>eVocaloid · Part 1<select id="vocalMode"><option value="auto">Auto · NSX SysEx</option><option value="force">Force · Channel 1</option><option value="off">Off</option></select></label>
+<label>Singer<select id="vocalVoice"><option value="evy1">eVY1</option><option value="miku">Pocket Miku</option></select></label>
+<small id="vocalState">Auto detects vocal SysEx with notes on Channel 1</small>
+</section>
+<details id="roms" open><summary>PLG cards · Local data</summary>
+<small>AN loads an-private.dat on localhost. DX requires your local 1 MiB ROM.</small>
+<label>AN · Local bank or IC3<span class="local"><input id="anRom" type="file" accept=".bin,.dat"><strong>Choose AN file</strong> <span>Auto · local bank</span></span></label>
 <label>DX · PLG150-DX.BIN<span class="local"><input id="dxRom" type="file" accept=".bin"><strong>Choose DX ROM</strong> <span>No file selected</span></span></label>
 </details>
 <details id="apPanel"><summary>PLG150-AP · Firmware replay</summary><small>Use the matching MIDI and .apreg part generated by ap-midi.mjs. The wave ROMs stay in this tab.</small><label><span class="local"><input id="apTrace" type="file" accept=".apreg"><strong>Choose AP part</strong> <span>No file selected</span></span></label><label><span class="local"><input id="ap09" type="file" accept=".ic09"><strong>Choose x575810.ic09</strong> <span>No file selected</span></span></label><label><span class="local"><input id="ap11" type="file" accept=".ic11"><strong>Choose x575910.ic11</strong> <span>No file selected</span></span></label><button type="button" id="clearAP">Clear AP part</button></details>
@@ -123,20 +188,31 @@ body:has(:is(#voices,#singer):not([hidden])) main{margin:1vh auto}
 <small>Buffer up to 128 MiB (about 6 minutes and 20 seconds). Disable for a faster start.</small></p>
 <fieldset id="mix"><legend>Engine mixer</legend>
 <div id="strips"></div>
-<footer><small>100% = original level. Boosting may clip.</small><button id="reset">Reset mix</button></footer>
+<footer><small>100% = unity · Independent engine limiters + master · −1 dBFS</small><button id="reset">Reset mix</button></footer>
 </fieldset>
 <small id="notice"></small>
-<section><button id="play">Play</button><button id="stop" disabled>Stop</button></section>
+<section><button id="play">Play</button><button id="stop" disabled>Stop</button><button id="fxJump" type="button">FX routing ↓</button></section>
 <progress id="progress" max="1" value="0"></progress>
 <small id="pvlMonitor">PVL · Idle</small><output id="status">DSP 44.1 kHz</output>
+<div id="singer" hidden aria-label="SG vocal monitor"></div>
 </main>
-<div id="stage"><div id="singer" hidden aria-label="SG vocal monitor"></div><div id="voices" hidden aria-label="PVL instruments"></div></div>
+<div id="stage">
+<div id="boardParts" role="group" aria-label="DX and AN Part controls"></div>
+<small>DX / AN · Adjust each Part independently. A dot marks assigned Parts. Set levels before prebuffering.</small>
+<details id="fxMap" open></details><div id="voices" hidden aria-label="PVL instruments"></div></div>
 <script type="module">
 import {requireSimd} from './simd.mjs';
 import {openAudio} from './output.mjs';
 const el=id=>document.getElementById(id);
 import {createPanel} from './visualizer.mjs';
 import {createSinger} from './singer.mjs';
+import {effectPanel} from './effect-panel.mjs?v=boards3';
+const effects=effectPanel(el('fxMap'));
+el('fxMap').ontoggle=()=>effects.refresh();
+el('fxJump').onclick=()=>{
+ const panel=el('fxMap');panel.open=true;effects.refresh();
+ panel.scrollIntoView({block:'start'});
+};
 const singer=createSinger(el('singer'));
 const visual=createPanel(el('voices'));
 import {bankBrowser,previewMidi} from './bank-browser.mjs';
@@ -147,10 +223,15 @@ for(const select of parts)for(let i=1;i<=16;i++)select.add(new Option('Channel '
 for(const input of document.querySelectorAll('.local input'))input.onchange=()=>input.parentElement.lastElementChild.textContent=input.files[0]?.name||'No file selected';
 el('clearAP').onclick=()=>{const f=el('apTrace');f.value='';f.onchange()};
 const library=bankBrowser(v=>start(v));
+import {boardParts} from './board-parts.mjs';
 const gains={};
-const strips=['AWM2','SG','PVL','AN','DX','AP'].map(name=>{
+const boards=boardParts(el('boardParts'),gains,()=>current?.worker?.postMessage({gains}),ch=>{
+ el('fxMap').open=true;el('fxMap').querySelectorAll('.fxKeys button')[ch].click();
+ el('fxMap').scrollIntoView({block:'start'});
+});
+const strips=['AWM2','SG','PVL','AN','DX','AP','EV'].map(name=>{
  const row=document.createElement('div');row.className='strip';
- row.innerHTML=`<label for="${name}">${name}</label><input id="${name}" type="range" min="0" max="200" value="100"><span>100%</span><button aria-label="Mute ${name}" aria-pressed="false">Mute</button>`;
+ row.innerHTML=`<label for="${name}">${name==="EV"?"Vocal":name}</label><input id="${name}" type="range" min="0" max="200" value="100"><span>100%</span><button aria-label="Mute ${name}" aria-pressed="false">Mute</button>`;
  el('strips').append(row);
  const slider=el(name),mute=row.querySelector('button');
  function update(){
@@ -166,14 +247,15 @@ const strips=['AWM2','SG','PVL','AN','DX','AP'].map(name=>{
  update();
  return ()=>{slider.value=100;mute.setAttribute('aria-pressed','false');update();};
 });
-el('reset').onclick=()=>strips.forEach(reset=>reset());
+el('reset').onclick=()=>{strips.forEach(reset=>reset());boards.reset()};
 function notice(){
  el('notice').textContent=el('prebuffer').checked?'Prebuffer on. Set levels before playback.':'Live mix on. Changes follow the short audio buffer.';
 }
 el('prebuffer').onchange=notice;notice();
 try{requireSimd();}catch(err){el('play').disabled=true;el('status').textContent=err.message;}
 async function stop(message){
- const run=current;if(!run)return;current=null;library.busy(false);library.monitor();visual(null);singer(null);el('pvlMonitor').textContent='PVL · Idle';
+ const run=current;if(!run)return;current=null;effects.stop();boards.stop();library.busy(false);library.monitor();visual(null);singer(null);el('pvlMonitor').textContent='PVL · Idle';
+ el('vocalMode').disabled=el('vocalVoice').disabled=false;
  parts.forEach(s=>s.disabled=false);el('mix').disabled=false;el('prebuffer').disabled=false;
  if(run.node){run.node.port.onmessage=null;run.node.disconnect();}
  run.worker?.terminate();await run.ctx.close();
@@ -187,22 +269,27 @@ async function start(preview){
  if(!file){el('status').textContent='Choose a MIDI file';return;}
  if(!preview&&parts[0].value!=='0'&&parts[0].value===parts[1].value){el('status').textContent='Choose separate MIDI channels for AN and DX';return;}
  const run=current={ctx:openAudio(),cards:[]};
- library.busy(true);parts.forEach(s=>s.disabled=true);
+ el('vocalMode').disabled=el('vocalVoice').disabled=true;
+ el('vocalState').textContent='Checking MIDI…';
+ effects.clear();boards.start(el("prebuffer").checked);library.busy(true);parts.forEach(s=>s.disabled=true);
  el('mix').disabled=el('prebuffer').checked;el('prebuffer').disabled=true;
  el('play').disabled=true;el('stop').disabled=false;el('progress').value=0;
  try{
    await run.ctx.resume();
    el('status').textContent='Loading engines and sound banks';
    const [data,module]=await Promise.all([file.arrayBuffer(),
-     WebAssembly.compileStreaming(fetch('./syxg2026.wasm')),run.ctx.audioWorklet.addModule('./output-worklet.js')]);
+     WebAssembly.compileStreaming(fetch('./syxg2026.wasm?v=limit1')),run.ctx.audioWorklet.addModule('./output-worklet.js')]);
    if(current!==run)return;
-   const worker=run.worker=new Worker('./render-worker.mjs',{type:'module'});
+   const worker=run.worker=new Worker('./render-worker.mjs?v=limit1',{type:'module'});
    const node=run.node=new AudioWorkletNode(run.ctx,'xg-output',{numberOfInputs:0,numberOfOutputs:1,
      outputChannelCount:[2],processorOptions:{module}});
    let frames=1,preload=1,playing=false;
    worker.onmessage=({data})=>{
      if(current!==run)return;
-     if(data.monitor){library.monitor(data.monitor.plg);visual(data.monitor);singer(data.monitor.sg);}
+     if('vocal' in data&&!data.vocal)el('vocalState').textContent=preview||el('vocalMode').value==='off'?'Off':'No vocal commands with Channel 1 notes';
+     const v=data.monitor?.vocal||data.vocal;
+     if(v)el('vocalState').textContent=v.voice+' · Ch 1 · '+v.packets+' packets · '+(v.note==null?'Rest':'Note '+v.note+' · '+v.syllable);
+     if(data.monitor){effects.update(data.monitor.effects);boards.update(data.monitor.effects);library.monitor(data.monitor.plg);visual(data.monitor);singer(data.monitor.sg);}
      if(data.monitor)el('pvlMonitor').textContent='PVL · '+data.monitor.active+' active voices · '+data.monitor.workers+' dedicated workers';
      if(data.cards){run.cards=data.cards;el('status').textContent='Starting '+data.cards.join(' + ')+' firmware…';}
      if(data.error){if(data.error.includes('ROM'))el("roms").open=true;stop(data.error);return;}
@@ -217,7 +304,7 @@ async function start(preview){
    };
    worker.onerror=e=>{if(current===run)stop(e.message);};
    node.onprocessorerror=()=>{if(current===run)stop('AudioWorklet stopped');};
-   worker.postMessage({gains,ap:preview?null:{trace:el('apTrace').files[0],ic09:el('ap09').files[0],ic11:el('ap11').files[0]},roms:{AN:el('anRom').files[0],DX:el('dxRom').files[0]},parts:preview?{}:{AN:+parts[0].value,DX:+parts[1].value,voices:library.choices()},file:data,port:node.port,prebuffer:el('prebuffer').checked,mode:preview?'auto':el('mode').value,map:preview?'native':el('map').value},[data,node.port]);
+   worker.postMessage({gains,vocal:{mode:preview?'off':el('vocalMode').value,voice:el('vocalVoice').value},ap:preview?null:{trace:el('apTrace').files[0],ic09:el('ap09').files[0],ic11:el('ap11').files[0]},roms:{AN:el('anRom').files[0],DX:el('dxRom').files[0]},parts:preview?{}:{AN:+parts[0].value,DX:+parts[1].value,voices:library.choices()},file:data,port:node.port,prebuffer:el('prebuffer').checked,mode:preview?'auto':el('mode').value,map:preview?'native':el('map').value},[data,node.port]);
    node.connect(run.ctx.destination);
  }catch(err){if(current===run)stop(err.message);}
 };

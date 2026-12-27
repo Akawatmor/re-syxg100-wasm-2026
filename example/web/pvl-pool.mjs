@@ -68,7 +68,7 @@ export class PvlPool {
     for(let i=0;i<batch.length;i++){
       const b=batch[i];
       for(const msg of b.messages)e.awm.send(msg);
-      if(b.previous.AWM2!==b.levels.AWM2)e.awm.a.awm_set_gain(e.awm.p,b.levels.AWM2);
+      if(b.previous.AWM2!==b.levels.AWM2)e.awm.setGain(b.levels.AWM2);
       e.buses.set(b.buses);e.previous=b.previous;e.levels=b.levels;
       let sounding=0;
       for(const [slot,offset] of b.order){
@@ -79,6 +79,7 @@ export class PvlPool {
       if(b.monitor)e.observe(results.reduce((n,r)=>n+r.active[i],0),results.flatMap(r=>r.parts),b.frame,b.sg);
       p.peakPvl=Math.max(p.peakPvl,b.order.length);
       p.peakSoundingPvl=Math.max(p.peakSoundingPvl||0,sounding);
+      e.generators.flush('PVL',e.buses);
       pcm.set(e.awm.block().subarray(0,Math.min(256,pcm.length-i*256)),i*256);
     }
     e.previous=previous;e.levels=levels;

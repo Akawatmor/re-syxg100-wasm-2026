@@ -322,6 +322,41 @@ impl Engine {
         let p=location(OUT+0x1000);self.mem[p..p+msg.len()].copy_from_slice(msg);
         self.invoke(Self::xg_3790,0,&[0x20000190,OUT+0x1000,msg.len()as u32]);
     }
+    // Reserved scratch after the external planes. Keep the Engine layout
+    // stable for mu-parts.mjs and leave isolated dry renderers unprocessed.
+    fn limit_awm(&mut self,dst:u32){
+        let extra=OUT+0x13000;
+        let state=OUT+0x14000;
+        let mut gain=f32::from_bits(self.m4(state));
+        if gain==0.0{return;}
+        let mut peak=0f32;
+        for j in 0..1024 {
+            let at=dst+j*4;
+            let send=extra+j*4;
+            let mut x=f32::from_bits(self.m4(at));
+            let plus=self.m4(send);
+            if plus!=0 {
+                x+=f32::from_bits(plus);
+                self.w4(send,0);
+                self.w4(at,x.to_bits());
+            }
+            if !x.is_finite(){self.w4(at,0);continue;}
+            peak=peak.max(x.abs());
+        }
+        const CEILING:f32=32768.0*0.89125094;
+        if gain==1.0 && peak<=CEILING{return;}
+        let target=if peak>CEILING{CEILING/peak}else{1.0};
+        let begin=gain.min(target);
+        // Linked gain for all four stereo buses, 100 ms release at 44.1 kHz.
+        gain=target.min(begin+(1.0-begin)*0.028608);
+        if gain>0.99999 && target==1.0{gain=1.0;}
+        for j in 0..1024 {
+            let at=dst+j*4;
+            let g=begin+(gain-begin)*((j%128+1)as f32/128.0);
+            self.w4(at,(f32::from_bits(self.m4(at))*g).to_bits());
+        }
+        self.w4(state,gain.to_bits());
+    }
     fn mix_external(&mut self){
         let src=OUT+0x12000;
         let dst=self.m4(0x20006c44);
@@ -339,6 +374,7 @@ impl Engine {
             }
             self.awm_gain=Some((end,end));
         }
+        self.limit_awm(dst);
         #[cfg(target_feature="simd128")]
         for offset in (0..8*128*4).step_by(16){
             let v=self.m16(src+offset);
@@ -435,4 +471,10 @@ pub extern "C" fn awm_set_gain(e:&mut Engine, gain:f32){
         let target=gain.clamp(0.0,2.0);
         e.awm_gain=Some((e.awm_gain.map_or(target,|v|v.1),target));
     }
+}
+
+#[no_mangle]
+pub extern "C" fn awm_part_buses(e:&mut Engine)->*mut u8 {
+    e.w4(OUT+0x14000,1f32.to_bits());
+    e.mem[location(OUT+0x13000)..].as_mut_ptr()
 }

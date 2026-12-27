@@ -29,26 +29,35 @@ export async function preparePlg(engine,events,parts={},files={},root=new URL('.
     }
   }
   for(const {bytes:b} of events){
+    if(engine.vocal&&b[0]<240&&(b[0]&15)===0)continue;
     if(!forced.has(b[0]&15)&&(b[0]&240)===176&&b[1]===0&&types[b[2]])requested.add(types[b[2]]);
     const first=selection(b)?.[0];
+    if(engine.vocal&&((first&&(first[0]&15)===0)||(assign(b)&&b[7]===0)))continue;
     if(first?.[1]===0&&(first[0]&240)===176&&types[first[2]]&&!forced.has(first[0]&15))requested.add(types[first[2]]);
     if(assign(b)&&b[7]<16&&!forced.has(b[7]))requested.add(model(b));
   }
   if(!requested.size)return [];
   const roms={};
   const [{default:init}]=await Promise.all([import(new URL('plg-core.mjs',root).href),...[...requested].map(async k=>{
-    const name=k+' ROM',res=files[k];
-    if(!res)throw Error('Select the local '+name+' before playback');
-    const bytes=new Uint8Array(await res.arrayBuffer());
-    if(bytes.length!==1048576)throw Error('Invalid '+name);
-    if(globalThis.crypto?.subtle){
-      const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
-      if(hash!==(k==='DX'?'bb09836a2dc13f1fecb0bf5c64c26f5cd86da98967c1d5278417d157043a73dd':'6796ec4244c24957f931106b95f3746e439e52955a15db61bc0da76fe7231d38'))throw Error('Unknown '+name);
+    let res=files[k];
+    if(k==='AN'&&!res&&['127.0.0.1','localhost','[::1]'].includes(root.hostname)){
+      const local=await fetch(new URL('an-private.dat',root),{cache:'no-store',redirect:'error'});
+      if(local.ok)res=local;
     }
+    if(!res)throw Error('Select the local '+k+' ROM'+(k==='AN'?' or verified AN bank':'')+' before playback');
+    const bytes=new Uint8Array(await res.arrayBuffer());
+    const bank=k==='AN'&&bytes.length===21520;
+    if(!bank&&bytes.length!==1048576)throw Error('Invalid '+k+' ROM or bank size');
+    if(!globalThis.crypto?.subtle)throw Error('PLG verification requires localhost or HTTPS');
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+    const expected=bank?'4cb83a2f54f6f1eae85a781e4a6b9b03ae1f1653d0bf25e664fd323cf4ffb6fb':
+      k==='DX'?'bb09836a2dc13f1fecb0bf5c64c26f5cd86da98967c1d5278417d157043a73dd':'6796ec4244c24957f931106b95f3746e439e52955a15db61bc0da76fe7231d38';
+    if(hash!==expected)throw Error('Unknown '+k+(bank?' bank':' ROM'));
     roms[k]=bytes;
   })]);
   const m=await init();
   engine.plg=new Rack(m,roms,forced,parts.voices||{});
+  engine.plg.vocal=!!engine.vocal;
   engine.plg.awmFallback=(ch,pc)=>{
     for(const msg of [[176+ch,0,0],[176+ch,32,0],[192+ch,pc]])engine.sendAwm(msg);
   };
@@ -71,6 +80,16 @@ function hostControl(m,b){
   }
   return true;
 }
+// Host trim follows the card DSP. Balance attenuates one side of each
+// stereo bus without overriding CC10 or changing the other MIDI Parts.
+export function cardTrim(levels,key,side){
+  const v=levels.cards?.[key];
+  if(!v)return 1;
+  if(v.mute)return 0;
+  if(!Number.isFinite(v.level)||!Number.isFinite(v.balance))return 1;
+  const balance=Math.min(1,Math.max(-1,v.balance/100));
+  return Math.max(0,Math.min(2,v.level/100))*(1-Math.max(0,side?-balance:balance));
+}
 class Rack{
   constructor(m,roms,forced,choices){
     this.choices=choices;this.dry=new Uint8Array(16).fill(127);
@@ -87,7 +106,7 @@ class Rack{
     if(!this.cards.has(id)){
       const m=this.m;
       m.HEAPU8.set(this.roms[k],this.input);
-      const ptr=m._plg_open(+(k==='DX'),this.input,1048576);
+      const ptr=m._plg_open(+(k==='DX'),this.input,this.roms[k].length);
       if(!ptr)throw Error(k+' firmware initialization failed');
       const card={ptr,k,ch,queue:[],part:partDefaults()};card.part.dry=this.dry[ch];this.cards.set(id,card);
       for(const b of this.history[ch].values())card.queue.push({at,b});
@@ -127,7 +146,7 @@ class Rack{
     if(block===16){
       this.element=null;
       const ch=[...this.forced].find(([,kind])=>kind==='DX')?.[0]??0;
-      if(!this.roms.DX||types[data[0]]!=='DX'||this.forced.get(ch)==='AN')return;
+      if((this.vocal&&ch===0)||!this.roms.DX||types[data[0]]!=='DX'||this.forced.get(ch)==='AN')return;
       this.switch(ch,'DX',at);
       const card=this.card(ch,'DX',at);
       // Loading a complete host voice starts a new pedal state. Without
@@ -188,7 +207,7 @@ class Rack{
       const k=model(b),old=this.assignments.get(k);
       if(old!==undefined&&!this.forced.has(old)&&this.routes.get(old)===k)this.switch(old,null,at);
       this.assignments.delete(k);
-      if(b[7]<16&&this.roms[k]&&!this.forced.has(b[7])){
+      if(!(this.vocal&&b[7]===0)&&b[7]<16&&this.roms[k]&&!this.forced.has(b[7])){
         this.assignments.set(k,b[7]);this.switch(b[7],k,at);
       }
     }else if(b[1]===67&&[0x5c,0x62,0x43,0x4e,0x4f].includes(b[3])){
@@ -197,6 +216,7 @@ class Rack{
   }
   send(b,at){
     const ch=b[0]&15,op=b[0]&240,cc=op===176;
+    if(this.vocal&&ch===0)return true;
     const fixed=this.forced.get(ch);
     if(cc&&b[1]===32)this.lsb[ch]=b[2];
     if(cc&&b[1]===0&&!fixed){
@@ -301,14 +321,18 @@ class Rack{
       }
       c.queue.length=0;until(128);
       const a=m.HEAPF32,base=this.out/4;
-      const start=e.previous[c.k],end=e.levels[c.k];
+      const dest=e.generators?.bus(c.k)??e.buses;
+      const start=e.previous[c.k],end=e.levels[c.k],key=c.k+c.ch;
+      const l0=cardTrim(e.previous,key,0),l1=cardTrim(e.levels,key,0);
+      const r0=cardTrim(e.previous,key,1),r1=cardTrim(e.levels,key,1);
       let peak=0;
       for(let i=0;i<128;i++){
         const gain=(start+(end-start)*(i+1)/128)*e.gain*32768;
+        const t=(i+1)/128,left=l0+(l1-l0)*t,right=r0+(r1-r0)*t;
         for(let j=0;j<8;j++){
-          const x=a[base+8*i+j];
+          const x=a[base+8*i+j]*(j&1?right:left);
           if(j<2)peak=Math.max(peak,Math.abs(x));
-          e.buses[j*128+i]+=x*gain;
+          dest[j*128+i]+=x*gain;
         }
       }
       if(e.profile)e.profile[c.k+'Peak']=Math.max(e.profile[c.k+'Peak']||0,peak);

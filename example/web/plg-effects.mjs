@@ -178,6 +178,9 @@ export class PluginEffects{
     this.revReturn=rev?rev[22]/96:0;
     this.choReturn=cho?cho[22]/96:0;
     this.toRev=cho?cho[24]/127:0;
+    this.diagram={types:[ins,rev,cho].map(d=>d?d[0]*128+d[1]:0),
+      insert:!!this.insert,rev:!!this.reverb,cho:!!this.chorus,
+      returns:[rev?.[22]??0,cho?.[22]??0],cross:cho?.[24]??0};
   }
   render(a,from,to,part){
     const {volume,expression,pan,dry,sends=this.defaultSends}=part;

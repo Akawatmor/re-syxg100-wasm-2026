@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import {createDSP} from './api.mjs';
+const dsp=await createDSP();
+assert.throws(()=>dsp.an(new Uint8Array(21520)));
+const chip=dsp.dxRegisters();
+assert(chip.render(32).every(x=>x===0));
+for(const [a,d] of [[0x40,63],[0x18,63],[0x208,2],[0x20,63],[0x240,0x53],[0x248,0xaa],[0x90,0x12],[0x98,0xc0],[0x22b,127],[0xf9,1]])chip.write(a,d);
+const frames=chip.render(128);
+assert(frames.every(Number.isFinite)&&frames.some(x=>x!==0));
+chip.close();
+assert.throws(()=>chip.render(1));
+console.log('YMP706 register test passed');

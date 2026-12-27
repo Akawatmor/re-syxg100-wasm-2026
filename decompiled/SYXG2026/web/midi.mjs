@@ -1,3 +1,4 @@
+import {GeneratorMix} from './limiter.mjs';
 import {AWM2} from './awm.mjs';
 const packed=b=>b[0]|b[1]<<8|b[2]<<16;
 const hex=s=>Uint8Array.from(s.match(/../g),v=>parseInt(v,16));
@@ -73,9 +74,10 @@ export class Voice {
 }
 export class MidiEngine {
   constructor(assets){
-    this.levels={SG:1,PVL:1,AWM2:1,AN:1,DX:1,AP:1};this.previous=this.levels;this.assets=assets;this.awm=new AWM2(assets.xg,assets.data);
+    this.levels={SG:1,PVL:1,AWM2:1,AN:1,DX:1,AP:1,EV:1};this.previous=this.levels;this.assets=assets;this.awm=new AWM2(assets.xg,assets.data);
     this.sg=new WebAssembly.Instance(assets.sg).exports;
     const {a,p}=this.awm;
+    this.generators=new GeneratorMix();
     this.buses=new Float32Array(a.memory.buffer,a.awm_buses(p),1024);
     this.monitorAt=0;this.position=0;this.basic=false;this.mode='xg';this.clear();
   }
@@ -93,11 +95,13 @@ export class MidiEngine {
     this.send(hex(maps[map]));
   }
   send(b,delta=0){
+    if(this.vocal?.route(b,delta))return;
     if(b[0]===240){
       const key=Array.from(b,v=>v.toString(16).padStart(2,'0')).join('');
       const reset=Object.entries(this.assets.config.resets).find(([mode,seq])=>mode!=='mt32'&&seq[0]===key);
       this.plg?.sysex(b,delta,reset);
       if(reset){
+        this.vocal?.queue.push({at:delta,kind:'reset'});
         this.clear();this.mode=reset[0];
       }
       let level;
@@ -173,10 +177,10 @@ export class MidiEngine {
     else if((b[0]&240)!==128&&(b[0]&240)!==144&&this.sgHistory.length<4096)
       this.sgHistory.push({time:this.position+delta,b});
   }
-  setLevels({AWM2,SG,PVL,AN=1,DX=1,AP=1},initial=false){
-    if(![AWM2,SG,PVL,AN,DX,AP].every(x=>Number.isFinite(x)&&x>=0&&x<=2))return;
-    if(!this.pool)this.awm.a.awm_set_gain(this.awm.p,AWM2);
-    this.levels={SG,PVL,AWM2,AN,DX,AP};
+  setLevels({AWM2,SG,PVL,AN=1,DX=1,AP=1,EV=1,cards={}},initial=false){
+    if(![AWM2,SG,PVL,AN,DX,AP,EV].every(x=>Number.isFinite(x)&&x>=0&&x<=2))return;
+    if(!this.pool)this.awm.setGain(AWM2);
+    this.levels={SG,PVL,AWM2,AN,DX,AP,EV,cards};
     if(initial)this.previous=this.levels;
   }
   singerSnapshot(){
@@ -221,10 +225,11 @@ export class MidiEngine {
     const trim=part==='PVL'?3.5*10**(4.5/20):3.5;
     const start=this.previous[part],end=this.levels[part];
     if(start===0&&end===0)return;
+    const dest=this.generators.bus(part);
     for(let plane=0;plane<4;plane++)for(let i=0;i<n;i++){
       const j=plane*stride+i*2,k=plane*256+i+offset;
       const level=gain*(start+(end-start)*((i+offset+1)/128));
-      this.buses[k]+=src[j]*trim*level;this.buses[k+128]+=src[j+1]*trim*level;
+      dest[k]+=src[j]*trim*level;dest[k+128]+=src[j+1]*trim*level;
     }
   }
   block(){
@@ -237,11 +242,13 @@ export class MidiEngine {
     if(stats){stats.sg+=performance.now()-t;t=performance.now();}
     this.sgView=monitor?this.singerSnapshot():null;
     if(monitor)this.monitorAt+=44100/12;
+    this.vocal?.render(this);
     this.ap?.render(this);
     if(this.plg){
       const start=performance.now();this.plg.render(this);
       if(stats){const elapsed=performance.now()-start;stats.plg=(stats.plg||0)+elapsed;t+=elapsed;}
     }
+    for(const id of ['SG','AP','AN','DX','EV'])this.generators.flush(id,this.buses);
     this.position+=128;
     if(this.pool){
       this.pool.stage(this,monitor);
@@ -260,6 +267,7 @@ export class MidiEngine {
     if(stats)stats.peakSoundingPvl=Math.max(stats.peakSoundingPvl||0,sounding);
     if(stats){stats.pvl+=performance.now()-t;stats.peakPvl=Math.max(stats.peakPvl||0,this.voices.size);t=performance.now();}
     this.previous=this.levels;
+    this.generators.flush('PVL',this.buses);
     const out=this.awm.block();
     if(stats)stats.awm+=performance.now()-t;
     return out;
@@ -270,7 +278,7 @@ export class MidiEngine {
     p.peakActivePvl=Math.max(p.peakActivePvl||0,active);
     this.onMonitor?.(active,parts,frame,sg);
   }
-  close(){this.ap?.close();this.ap=null;this.plg?.close();this.plg=null;this.pool?.close();this.pool=null;this.clear();this.awm.close();}
+  close(){this.vocal=null;this.ap?.close();this.ap=null;this.plg?.close();this.plg=null;this.pool?.close();this.pool=null;this.clear();this.awm.close();}
 }
 
 
